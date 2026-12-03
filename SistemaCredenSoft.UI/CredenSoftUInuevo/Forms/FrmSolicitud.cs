@@ -665,7 +665,7 @@ namespace CredenSoftUInuevo.Forms
         }
 
         // =====================================================
-        // ELIMINAR SOLICITUD
+        // ELIMINAR SOLICITUD (BAJA LÓGICA)
         // =====================================================
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -679,13 +679,28 @@ namespace CredenSoftUInuevo.Forms
                     return;
                 }
 
-                var filaActual = dgvSolicitudes.SelectedRows.Count > 0 ? dgvSolicitudes.SelectedRows[0] : dgvSolicitudes.CurrentRow;
+                var filaActual = dgvSolicitudes.SelectedRows.Count > 0
+                    ? dgvSolicitudes.SelectedRows[0]
+                    : dgvSolicitudes.CurrentRow;
+
                 var solicitudSeleccionada = filaActual.DataBoundItem as ModelsEntidades.Solicitud;
 
                 if (solicitudSeleccionada == null)
                 {
                     MessageBox.Show("No se pudo obtener la solicitud seleccionada.", "Error",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                string estadoActual = (solicitudSeleccionada.Estado ?? string.Empty).Trim();
+
+                if (!estadoActual.Equals("Pendiente", StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageBox.Show(
+                        "Solo se puede realizar esta acción cuando la solicitud se encuentre en estado Pendiente.",
+                        "Acción no permitida",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -697,23 +712,20 @@ namespace CredenSoftUInuevo.Forms
 
                 if (respuesta == DialogResult.Yes)
                 {
-                    // Llamamos al servicio igual que en los usuarios
                     _solicitudService.Inactivar(solicitudSeleccionada.IdSolicitud);
 
                     MessageBox.Show("La solicitud fue inactivada correctamente.", "CredenSoft",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    // Refrescamos la grilla al instante
                     CargarGrilla();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error: " + ex.Message, "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Atención",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-
         // =====================================================
         // BUSCAR DNI
         // =====================================================

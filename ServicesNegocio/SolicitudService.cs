@@ -139,6 +139,13 @@ namespace ServicesNegocio
                     throw new Exception("Solicitud no encontrada.");
                 }
 
+                string estadoActual = (solicitud.Estado ?? string.Empty).Trim();
+
+                if (!estadoActual.Equals("Pendiente", StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new Exception("Solo se puede realizar esta acción cuando la solicitud se encuentre en estado Pendiente.");
+                }
+
                 solicitud.Estado = "Inactivo";
                 context.SaveChanges();
             }
