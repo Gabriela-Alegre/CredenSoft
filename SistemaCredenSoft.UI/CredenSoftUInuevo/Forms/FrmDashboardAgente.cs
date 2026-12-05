@@ -1,11 +1,13 @@
-﻿using System;
+﻿using ModelsEntidades;
+using ServicesNegocio;
+using System;
 using System.Windows.Forms;
-using ModelsEntidades;
 
 namespace CredenSoftUInuevo.Forms
 {
     public partial class FrmDashboardAgente : Form
     {
+        private readonly SolicitudService _solicitudService = new SolicitudService();
         public FrmDashboardAgente()
         {
             InitializeComponent();
@@ -30,6 +32,7 @@ namespace CredenSoftUInuevo.Forms
                 this.Close();
                 return;
             }
+            CargarUltimasSolicitudes();
 
             lblNombre.Text =
                 "Nombre: " +
@@ -58,8 +61,43 @@ namespace CredenSoftUInuevo.Forms
 
             lblStatus.Text =
                 "● Sesión activa | Conexión segura";
+            
         }
 
+        private void CargarUltimasSolicitudes()
+        {
+            if (SesionActual.UsuarioLogueado == null)
+            {
+                return;
+            }
+
+            var ultimasResueltas = _solicitudService
+                .ObtenerUltimasCincoResueltasPorUsuario(SesionActual.UsuarioLogueado.IdUsuario)
+                .Select(s => new
+                {
+                    Codigo = s.IdSolicitud,
+                    Tipo = s.TipoSolicitud,
+                    Estado = s.Estado,
+                    Fecha = s.FechaSolicitud.ToString("dd/MM/yyyy")
+                })
+                .ToList();
+
+            dgvSolicitudes.DataSource = null;
+            dgvSolicitudes.DataSource = ultimasResueltas;
+            dgvSolicitudes.EnableHeadersVisualStyles = false;
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 33, 46); // Azul oscuro de la barra/menú
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            dgvSolicitudes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
+            dgvSolicitudes.ColumnHeadersHeight = 32;
+
+            // Estilo limpio de filas para que combine con el fondo claro
+            dgvSolicitudes.BackgroundColor = Color.White;
+            dgvSolicitudes.DefaultCellStyle.BackColor = Color.White;
+            dgvSolicitudes.DefaultCellStyle.ForeColor = Color.FromArgb(30, 30, 30);
+            dgvSolicitudes.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 247, 250);
+            dgvSolicitudes.GridColor = Color.FromArgb(220, 224, 228);
+        }
         // =====================================================
         // MI CREDENCIAL
         // =====================================================
@@ -139,15 +177,8 @@ namespace CredenSoftUInuevo.Forms
             }
         }
 
-        // =====================================================
-        // VER CREDENCIAL
-        // =====================================================
-
-        private void btnVerCredencial_Click(object sender, EventArgs e)
-        {
-            FrmMiCredencial frm = new FrmMiCredencial();
-            frm.ShowDialog();
-        }
+        
+        
 
         // =====================================================
         // NUEVA SOLICITUD

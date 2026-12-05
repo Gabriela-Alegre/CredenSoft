@@ -393,5 +393,26 @@ namespace ServicesNegocio
 
             return (total, aprobadas, rechazadas, pendientes);
         }
+
+        /// <summary>
+        /// Obtiene las últimas 5 solicitudes resueltas (Aprobado o Rechazado) de un usuario.
+        /// </summary>
+        public List<Solicitud> ObtenerUltimasCincoResueltasPorUsuario(int idUsuario)
+        {
+            using (var context = new CredenSoftContext())
+            {
+                return context.Solicitudes
+                    .Include(s => s.Usuario)
+                    .Include(s => s.ArchivosAdjuntos)
+                    .Where(s => s.IdUsuario == idUsuario &&
+                                s.Estado != null &&
+                                (s.Estado.ToLower() == "aprobado" || s.Estado.ToLower() == "rechazado"))
+                    .OrderByDescending(s => s.FechaSolicitud)
+                    .ThenByDescending(s => s.IdSolicitud)
+                    .Take(5)
+                    .ToList();
+            }
+        }
+
     }
 }

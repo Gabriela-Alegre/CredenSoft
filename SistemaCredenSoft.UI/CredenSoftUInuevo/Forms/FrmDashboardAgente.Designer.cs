@@ -40,23 +40,14 @@
             btnMiCredencial = new Button();
             btnInicio = new Button();
             panelContenido = new Panel();
+            label1 = new Label();
             statusStrip = new StatusStrip();
             lblStatus = new ToolStripStatusLabel();
             btnActualizarPerfil = new Button();
             btnNuevaSolicitud = new Button();
-            btnVerCredencial = new Button();
             lblAccionesRápidas = new Label();
             dgvSolicitudes = new DataGridView();
-            colID = new DataGridViewTextBoxColumn();
-            colTipo = new DataGridViewTextBoxColumn();
-            colEstado = new DataGridViewTextBoxColumn();
-            colFecha = new DataGridViewTextBoxColumn();
             lblÚltimasSolicitudes = new Label();
-            groupCredencial = new GroupBox();
-            lblEstadoDeCredencial = new Label();
-            lblFechaVencimiento = new Label();
-            lblFechaEmisión = new Label();
-            lblCredencial = new Label();
             groupDatosUsuario = new GroupBox();
             lblEstado = new Label();
             lblRol = new Label();
@@ -71,7 +62,6 @@
             panelContenido.SuspendLayout();
             statusStrip.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSolicitudes).BeginInit();
-            groupCredencial.SuspendLayout();
             groupDatosUsuario.SuspendLayout();
             SuspendLayout();
             // 
@@ -150,7 +140,7 @@
             btnPerfil.FlatAppearance.BorderSize = 0;
             btnPerfil.FlatStyle = FlatStyle.Flat;
             btnPerfil.Font = new Font("Segoe UI", 13F);
-            btnPerfil.Location = new Point(4, 128);
+            btnPerfil.Location = new Point(2, 95);
             btnPerfil.Margin = new Padding(2);
             btnPerfil.Name = "btnPerfil";
             btnPerfil.Size = new Size(179, 33);
@@ -174,6 +164,7 @@
             btnConfiguracion.Text = "Configuracion";
             btnConfiguracion.TextAlign = ContentAlignment.BottomLeft;
             btnConfiguracion.UseVisualStyleBackColor = false;
+            btnConfiguracion.Visible = false;
             btnConfiguracion.Click += btnConfiguracion_Click;
             // 
             // btnSolicitudes
@@ -182,7 +173,7 @@
             btnSolicitudes.FlatAppearance.BorderSize = 0;
             btnSolicitudes.FlatStyle = FlatStyle.Flat;
             btnSolicitudes.Font = new Font("Segoe UI", 13F);
-            btnSolicitudes.Location = new Point(4, 86);
+            btnSolicitudes.Location = new Point(2, 48);
             btnSolicitudes.Margin = new Padding(2);
             btnSolicitudes.Name = "btnSolicitudes";
             btnSolicitudes.Size = new Size(179, 33);
@@ -198,7 +189,7 @@
             btnMiCredencial.FlatAppearance.BorderSize = 0;
             btnMiCredencial.FlatStyle = FlatStyle.Flat;
             btnMiCredencial.Font = new Font("Segoe UI", 13F);
-            btnMiCredencial.Location = new Point(4, 45);
+            btnMiCredencial.Location = new Point(2, 206);
             btnMiCredencial.Margin = new Padding(2);
             btnMiCredencial.Name = "btnMiCredencial";
             btnMiCredencial.Size = new Size(179, 33);
@@ -206,6 +197,7 @@
             btnMiCredencial.Text = "Mi Credencial";
             btnMiCredencial.TextAlign = ContentAlignment.BottomLeft;
             btnMiCredencial.UseVisualStyleBackColor = false;
+            btnMiCredencial.Visible = false;
             btnMiCredencial.Click += btnMiCredencial_Click;
             // 
             // btnInicio
@@ -225,14 +217,13 @@
             // 
             // panelContenido
             // 
+            panelContenido.Controls.Add(label1);
             panelContenido.Controls.Add(statusStrip);
             panelContenido.Controls.Add(btnActualizarPerfil);
             panelContenido.Controls.Add(btnNuevaSolicitud);
-            panelContenido.Controls.Add(btnVerCredencial);
             panelContenido.Controls.Add(lblAccionesRápidas);
             panelContenido.Controls.Add(dgvSolicitudes);
             panelContenido.Controls.Add(lblÚltimasSolicitudes);
-            panelContenido.Controls.Add(groupCredencial);
             panelContenido.Controls.Add(groupDatosUsuario);
             panelContenido.Controls.Add(lblMiPaneldeUsuario);
             panelContenido.Dock = DockStyle.Fill;
@@ -241,6 +232,16 @@
             panelContenido.Name = "panelContenido";
             panelContenido.Size = new Size(843, 481);
             panelContenido.TabIndex = 2;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label1.Location = new Point(219, 293);
+            label1.Name = "label1";
+            label1.Size = new Size(83, 15);
+            label1.TabIndex = 10;
+            label1.Text = "(Vista Rápida)";
             // 
             // statusStrip
             // 
@@ -266,7 +267,7 @@
             btnActualizarPerfil.FlatAppearance.BorderSize = 0;
             btnActualizarPerfil.FlatStyle = FlatStyle.Flat;
             btnActualizarPerfil.Font = new Font("Segoe UI", 11F);
-            btnActualizarPerfil.Location = new Point(190, 513);
+            btnActualizarPerfil.Location = new Point(14, 513);
             btnActualizarPerfil.Margin = new Padding(2);
             btnActualizarPerfil.Name = "btnActualizarPerfil";
             btnActualizarPerfil.Size = new Size(156, 33);
@@ -281,7 +282,7 @@
             btnNuevaSolicitud.FlatAppearance.BorderSize = 0;
             btnNuevaSolicitud.FlatStyle = FlatStyle.Flat;
             btnNuevaSolicitud.Font = new Font("Segoe UI", 11F);
-            btnNuevaSolicitud.Location = new Point(363, 513);
+            btnNuevaSolicitud.Location = new Point(190, 513);
             btnNuevaSolicitud.Margin = new Padding(2);
             btnNuevaSolicitud.Name = "btnNuevaSolicitud";
             btnNuevaSolicitud.Size = new Size(156, 33);
@@ -289,21 +290,6 @@
             btnNuevaSolicitud.Text = "Nueva Solicitud";
             btnNuevaSolicitud.UseVisualStyleBackColor = false;
             btnNuevaSolicitud.Click += btnNuevaSolicitud_Click;
-            // 
-            // btnVerCredencial
-            // 
-            btnVerCredencial.BackColor = Color.Lavender;
-            btnVerCredencial.FlatAppearance.BorderSize = 0;
-            btnVerCredencial.FlatStyle = FlatStyle.Flat;
-            btnVerCredencial.Font = new Font("Segoe UI", 11F);
-            btnVerCredencial.Location = new Point(10, 513);
-            btnVerCredencial.Margin = new Padding(2);
-            btnVerCredencial.Name = "btnVerCredencial";
-            btnVerCredencial.Size = new Size(156, 33);
-            btnVerCredencial.TabIndex = 6;
-            btnVerCredencial.Text = "Ver Credencial";
-            btnVerCredencial.UseVisualStyleBackColor = false;
-            btnVerCredencial.Click += btnVerCredencial_Click;
             // 
             // lblAccionesRápidas
             // 
@@ -324,7 +310,6 @@
             dgvSolicitudes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSolicitudes.BackgroundColor = Color.White;
             dgvSolicitudes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSolicitudes.Columns.AddRange(new DataGridViewColumn[] { colID, colTipo, colEstado, colFecha });
             dgvSolicitudes.Location = new Point(14, 328);
             dgvSolicitudes.Margin = new Padding(2);
             dgvSolicitudes.Name = "dgvSolicitudes";
@@ -334,34 +319,6 @@
             dgvSolicitudes.Size = new Size(839, 135);
             dgvSolicitudes.TabIndex = 4;
             dgvSolicitudes.CellContentClick += dgvSolicitudes_CellContentClick;
-            // 
-            // colID
-            // 
-            colID.HeaderText = "Código de Solicitud";
-            colID.MinimumWidth = 8;
-            colID.Name = "colID";
-            colID.ReadOnly = true;
-            // 
-            // colTipo
-            // 
-            colTipo.HeaderText = "Tipo";
-            colTipo.MinimumWidth = 8;
-            colTipo.Name = "colTipo";
-            colTipo.ReadOnly = true;
-            // 
-            // colEstado
-            // 
-            colEstado.HeaderText = "Estado";
-            colEstado.MinimumWidth = 8;
-            colEstado.Name = "colEstado";
-            colEstado.ReadOnly = true;
-            // 
-            // colFecha
-            // 
-            colFecha.HeaderText = "Fecha";
-            colFecha.MinimumWidth = 8;
-            colFecha.Name = "colFecha";
-            colFecha.ReadOnly = true;
             // 
             // lblÚltimasSolicitudes
             // 
@@ -374,67 +331,6 @@
             lblÚltimasSolicitudes.Size = new Size(210, 30);
             lblÚltimasSolicitudes.TabIndex = 3;
             lblÚltimasSolicitudes.Text = "Últimas Solicitudes";
-            // 
-            // groupCredencial
-            // 
-            groupCredencial.Controls.Add(lblEstadoDeCredencial);
-            groupCredencial.Controls.Add(lblFechaVencimiento);
-            groupCredencial.Controls.Add(lblFechaEmisión);
-            groupCredencial.Controls.Add(lblCredencial);
-            groupCredencial.Location = new Point(361, 48);
-            groupCredencial.Margin = new Padding(2);
-            groupCredencial.Name = "groupCredencial";
-            groupCredencial.Padding = new Padding(2);
-            groupCredencial.Size = new Size(407, 209);
-            groupCredencial.TabIndex = 2;
-            groupCredencial.TabStop = false;
-            groupCredencial.Text = "Estado de Credencial";
-            groupCredencial.Enter += groupCredencial_Enter;
-            // 
-            // lblEstadoDeCredencial
-            // 
-            lblEstadoDeCredencial.AutoSize = true;
-            lblEstadoDeCredencial.Font = new Font("Segoe UI", 10F);
-            lblEstadoDeCredencial.Location = new Point(4, 85);
-            lblEstadoDeCredencial.Margin = new Padding(2, 0, 2, 0);
-            lblEstadoDeCredencial.Name = "lblEstadoDeCredencial";
-            lblEstadoDeCredencial.Size = new Size(53, 19);
-            lblEstadoDeCredencial.TabIndex = 3;
-            lblEstadoDeCredencial.Text = "Estado:";
-            // 
-            // lblFechaVencimiento
-            // 
-            lblFechaVencimiento.AutoSize = true;
-            lblFechaVencimiento.Font = new Font("Segoe UI", 10F);
-            lblFechaVencimiento.Location = new Point(4, 61);
-            lblFechaVencimiento.Margin = new Padding(2, 0, 2, 0);
-            lblFechaVencimiento.Name = "lblFechaVencimiento";
-            lblFechaVencimiento.Size = new Size(126, 19);
-            lblFechaVencimiento.TabIndex = 2;
-            lblFechaVencimiento.Text = "Fecha Vencimiento:";
-            lblFechaVencimiento.Click += lblFechaVencimiento_Click;
-            // 
-            // lblFechaEmisión
-            // 
-            lblFechaEmisión.AutoSize = true;
-            lblFechaEmisión.Font = new Font("Segoe UI", 10F);
-            lblFechaEmisión.Location = new Point(4, 39);
-            lblFechaEmisión.Margin = new Padding(2, 0, 2, 0);
-            lblFechaEmisión.Name = "lblFechaEmisión";
-            lblFechaEmisión.Size = new Size(98, 19);
-            lblFechaEmisión.TabIndex = 1;
-            lblFechaEmisión.Text = "Fecha Emisión:";
-            // 
-            // lblCredencial
-            // 
-            lblCredencial.AutoSize = true;
-            lblCredencial.Font = new Font("Segoe UI", 10F);
-            lblCredencial.Location = new Point(4, 17);
-            lblCredencial.Margin = new Padding(2, 0, 2, 0);
-            lblCredencial.Name = "lblCredencial";
-            lblCredencial.Size = new Size(94, 19);
-            lblCredencial.TabIndex = 0;
-            lblCredencial.Text = "N° Credencial:";
             // 
             // groupDatosUsuario
             // 
@@ -556,8 +452,6 @@
             statusStrip.ResumeLayout(false);
             statusStrip.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSolicitudes).EndInit();
-            groupCredencial.ResumeLayout(false);
-            groupCredencial.PerformLayout();
             groupDatosUsuario.ResumeLayout(false);
             groupDatosUsuario.PerformLayout();
             ResumeLayout(false);
@@ -581,25 +475,16 @@
         private Label lbDNI;
         private Label lblApellido;
         private Label lblNombre;
-        private GroupBox groupCredencial;
-        private Label lblEstadoDeCredencial;
-        private Label lblFechaVencimiento;
-        private Label lblFechaEmisión;
-        private Label lblCredencial;
         private DataGridView dgvSolicitudes;
         private Label lblÚltimasSolicitudes;
         private Button btnActualizarPerfil;
         private Button btnNuevaSolicitud;
-        private Button btnVerCredencial;
         private Label lblAccionesRápidas;
         private Button btnCerrarSesion;
         private PictureBox pictureBox1;
         private Label lblInfoUsuario;
         private StatusStrip statusStrip;
         private ToolStripStatusLabel lblStatus;
-        private DataGridViewTextBoxColumn colID;
-        private DataGridViewTextBoxColumn colTipo;
-        private DataGridViewTextBoxColumn colEstado;
-        private DataGridViewTextBoxColumn colFecha;
+        private Label label1;
     }
 }
