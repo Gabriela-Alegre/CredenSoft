@@ -27,12 +27,12 @@
             lblDni = new Label();
             lblNuevaContrasenia = new Label();
             errorProvider1 = new ErrorProvider(components);
-            lblMensajeExito = new Label();
             label1 = new Label();
             label2 = new Label();
             txtConfirmarContrasenia = new TextBox();
             picVerContrasenia = new PictureBox();
             picVerConfirmarContrasenia = new PictureBox();
+            lblMensajeExito = new Label();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picVerContrasenia).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picVerConfirmarContrasenia).BeginInit();
@@ -40,40 +40,36 @@
             // 
             // txtEmail
             // 
-            txtEmail.Location = new Point(249, 123);
-            txtEmail.Margin = new Padding(4, 5, 4, 5);
+            txtEmail.Location = new Point(174, 74);
             txtEmail.Name = "txtEmail";
-            txtEmail.Size = new Size(413, 31);
+            txtEmail.Size = new Size(290, 23);
             txtEmail.TabIndex = 0;
             txtEmail.TextChanged += LimpiarError_TextChanged;
             // 
             // txtDni
             // 
-            txtDni.Location = new Point(249, 197);
-            txtDni.Margin = new Padding(4, 5, 4, 5);
+            txtDni.Location = new Point(174, 118);
             txtDni.Name = "txtDni";
-            txtDni.Size = new Size(413, 31);
+            txtDni.Size = new Size(290, 23);
             txtDni.TabIndex = 1;
             txtDni.TextChanged += LimpiarError_TextChanged;
             txtDni.KeyPress += txtDni_KeyPress;
             // 
             // txtNuevaContrasenia
             // 
-            txtNuevaContrasenia.Location = new Point(249, 283);
-            txtNuevaContrasenia.Margin = new Padding(4, 5, 4, 5);
+            txtNuevaContrasenia.Location = new Point(174, 170);
             txtNuevaContrasenia.Name = "txtNuevaContrasenia";
             txtNuevaContrasenia.PasswordChar = '*';
-            txtNuevaContrasenia.Size = new Size(413, 31);
+            txtNuevaContrasenia.Size = new Size(290, 23);
             txtNuevaContrasenia.TabIndex = 4;
             txtNuevaContrasenia.TextChanged += LimpiarError_TextChanged;
             // 
             // btnConfirmar
             // 
             btnConfirmar.BackColor = SystemColors.ActiveCaption;
-            btnConfirmar.Location = new Point(151, 500);
-            btnConfirmar.Margin = new Padding(4, 5, 4, 5);
+            btnConfirmar.Location = new Point(106, 300);
             btnConfirmar.Name = "btnConfirmar";
-            btnConfirmar.Size = new Size(210, 55);
+            btnConfirmar.Size = new Size(147, 33);
             btnConfirmar.TabIndex = 3;
             btnConfirmar.Text = "Confirmar";
             btnConfirmar.UseVisualStyleBackColor = false;
@@ -82,10 +78,9 @@
             // btnCancelar
             // 
             btnCancelar.BackColor = Color.IndianRed;
-            btnCancelar.Location = new Point(496, 495);
-            btnCancelar.Margin = new Padding(4, 5, 4, 5);
+            btnCancelar.Location = new Point(347, 297);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(210, 55);
+            btnCancelar.Size = new Size(147, 33);
             btnCancelar.TabIndex = 4;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = false;
@@ -95,60 +90,46 @@
             // 
             lblEmail.AutoSize = true;
             lblEmail.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblEmail.Location = new Point(11, 123);
-            lblEmail.Margin = new Padding(4, 0, 4, 0);
+            lblEmail.Location = new Point(8, 74);
             lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(187, 28);
+            lblEmail.Size = new Size(144, 19);
             lblEmail.TabIndex = 7;
-            lblEmail.Text = "Correo Electrónico";
+            lblEmail.Text = "Correo Electrónico *";
+            lblEmail.Click += lblEmail_Click;
             // 
             // lblDni
             // 
             lblDni.AutoSize = true;
             lblDni.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblDni.Location = new Point(11, 197);
-            lblDni.Margin = new Padding(4, 0, 4, 0);
+            lblDni.Location = new Point(8, 118);
             lblDni.Name = "lblDni";
-            lblDni.Size = new Size(152, 28);
+            lblDni.Size = new Size(116, 19);
             lblDni.TabIndex = 6;
-            lblDni.Text = "DNI del Oficial";
+            lblDni.Text = "DNI del Oficial *";
             // 
             // lblNuevaContrasenia
             // 
             lblNuevaContrasenia.AutoSize = true;
             lblNuevaContrasenia.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblNuevaContrasenia.Location = new Point(11, 290);
-            lblNuevaContrasenia.Margin = new Padding(4, 0, 4, 0);
+            lblNuevaContrasenia.Location = new Point(8, 174);
             lblNuevaContrasenia.Name = "lblNuevaContrasenia";
-            lblNuevaContrasenia.Size = new Size(185, 28);
+            lblNuevaContrasenia.Size = new Size(141, 19);
             lblNuevaContrasenia.TabIndex = 5;
-            lblNuevaContrasenia.Text = "Nueva Contraseña";
+            lblNuevaContrasenia.Text = "Nueva Contraseña *";
             // 
             // errorProvider1
             // 
             errorProvider1.ContainerControl = this;
-            // 
-            // lblMensajeExito
-            // 
-            lblMensajeExito.AutoSize = true;
-            lblMensajeExito.BackColor = Color.DarkSeaGreen;
-            lblMensajeExito.ForeColor = Color.DarkGreen;
-            lblMensajeExito.Location = new Point(249, 167);
-            lblMensajeExito.Margin = new Padding(4, 0, 4, 0);
-            lblMensajeExito.Name = "lblMensajeExito";
-            lblMensajeExito.Size = new Size(412, 25);
-            lblMensajeExito.TabIndex = 8;
-            lblMensajeExito.Text = "✔ Se envio un enlace de recuperación a su correo";
-            lblMensajeExito.Visible = false;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.FromArgb(28, 78, 128);
-            label1.Location = new Point(11, 27);
+            label1.Location = new Point(8, 16);
+            label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(320, 32);
+            label1.Size = new Size(212, 21);
             label1.TabIndex = 0;
             label1.Text = "RECUPERAR CONTRASEÑA";
             // 
@@ -156,29 +137,26 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            label2.Location = new Point(11, 372);
-            label2.Margin = new Padding(4, 0, 4, 0);
+            label2.Location = new Point(8, 223);
             label2.Name = "label2";
-            label2.Size = new Size(224, 28);
+            label2.Size = new Size(170, 19);
             label2.TabIndex = 9;
-            label2.Text = "Confirmar Contraseña:";
+            label2.Text = "Confirmar Contraseña: *";
             // 
             // txtConfirmarContrasenia
             // 
-            txtConfirmarContrasenia.Location = new Point(249, 365);
-            txtConfirmarContrasenia.Margin = new Padding(4, 5, 4, 5);
+            txtConfirmarContrasenia.Location = new Point(174, 219);
             txtConfirmarContrasenia.Name = "txtConfirmarContrasenia";
-            txtConfirmarContrasenia.Size = new Size(413, 31);
+            txtConfirmarContrasenia.Size = new Size(290, 23);
             txtConfirmarContrasenia.TabIndex = 4;
             // 
             // picVerContrasenia
             // 
             picVerContrasenia.BackColor = Color.White;
             picVerContrasenia.Image = Properties.Resources.ojo_cerrado;
-            picVerContrasenia.Location = new Point(599, 290);
-            picVerContrasenia.Margin = new Padding(4, 5, 4, 5);
+            picVerContrasenia.Location = new Point(419, 174);
             picVerContrasenia.Name = "picVerContrasenia";
-            picVerContrasenia.Size = new Size(43, 21);
+            picVerContrasenia.Size = new Size(30, 13);
             picVerContrasenia.SizeMode = PictureBoxSizeMode.Zoom;
             picVerContrasenia.TabIndex = 11;
             picVerContrasenia.TabStop = false;
@@ -188,26 +166,34 @@
             // 
             picVerConfirmarContrasenia.BackColor = Color.White;
             picVerConfirmarContrasenia.Image = Properties.Resources.ojo_cerrado;
-            picVerConfirmarContrasenia.Location = new Point(589, 372);
-            picVerConfirmarContrasenia.Margin = new Padding(4, 5, 4, 5);
+            picVerConfirmarContrasenia.Location = new Point(412, 223);
             picVerConfirmarContrasenia.Name = "picVerConfirmarContrasenia";
-            picVerConfirmarContrasenia.Size = new Size(53, 22);
+            picVerConfirmarContrasenia.Size = new Size(37, 13);
             picVerConfirmarContrasenia.SizeMode = PictureBoxSizeMode.Zoom;
             picVerConfirmarContrasenia.TabIndex = 12;
             picVerConfirmarContrasenia.TabStop = false;
             picVerConfirmarContrasenia.Click += picVerConfirmarContrasenia_Click;
             // 
+            // lblMensajeExito
+            // 
+            lblMensajeExito.AutoSize = true;
+            lblMensajeExito.Location = new Point(196, 99);
+            lblMensajeExito.Name = "lblMensajeExito";
+            lblMensajeExito.Size = new Size(0, 15);
+            lblMensajeExito.TabIndex = 13;
+            lblMensajeExito.Visible = false;
+            // 
             // FrmRecuperarContrasenia
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1124, 648);
+            ClientSize = new Size(787, 389);
+            Controls.Add(lblMensajeExito);
             Controls.Add(picVerConfirmarContrasenia);
             Controls.Add(picVerContrasenia);
             Controls.Add(txtConfirmarContrasenia);
             Controls.Add(label2);
             Controls.Add(label1);
-            Controls.Add(lblMensajeExito);
             Controls.Add(btnCancelar);
             Controls.Add(lblNuevaContrasenia);
             Controls.Add(lblDni);
@@ -217,7 +203,6 @@
             Controls.Add(txtEmail);
             Controls.Add(txtNuevaContrasenia);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4, 5, 4, 5);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FrmRecuperarContrasenia";
@@ -242,11 +227,11 @@
         private System.Windows.Forms.Label lblDni;
         private System.Windows.Forms.Label lblNuevaContrasenia;
         private System.Windows.Forms.ErrorProvider errorProvider1;
-        private Label lblMensajeExito;
         private Label label1;
         private Label label2;
         private TextBox txtConfirmarContrasenia;
         private PictureBox picVerContrasenia;
         private PictureBox picVerConfirmarContrasenia;
+        private Label lblMensajeExito;
     }
 }

@@ -79,7 +79,7 @@ namespace CredenSoftUInuevo.Forms
             {
                 _usuarioService.RecuperarContrasenia(txtEmail.Text, txtDni.Text, txtNuevaContrasenia.Text);
 
-                lblMensajeExito.Text = "✔ Se ha enviado un enlace de recuperación.";
+                lblMensajeExito.Text = "✔ Se ha actualizado su contraseña.";
                 lblMensajeExito.ForeColor = Color.DarkGreen;
                 lblMensajeExito.BackColor = Color.Honeydew;
                 lblMensajeExito.Visible = true;
@@ -118,5 +118,10 @@ namespace CredenSoftUInuevo.Forms
         }
 
         private void FrmRecuperarContrasenia_Load(object sender, EventArgs e) { lblMensajeExito.Visible = false; }
+
+        private void lblEmail_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
