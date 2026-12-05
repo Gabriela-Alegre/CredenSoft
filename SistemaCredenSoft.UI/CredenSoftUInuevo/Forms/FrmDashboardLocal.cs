@@ -1,11 +1,15 @@
 ﻿using ModelsEntidades;
+using ServicesNegocio;
 using System;
 using System.Windows.Forms;
 
+
 namespace CredenSoftUInuevo.Forms
 {
+    
     public partial class FrmDashboardLocal : Form
     {
+        private readonly SolicitudService _solicitudService = new SolicitudService();
         public FrmDashboardLocal()
         {
             InitializeComponent();
@@ -30,6 +34,7 @@ namespace CredenSoftUInuevo.Forms
                 return;
             }
 
+
             // Verificar rol Administrador Local
             if (SesionActual.UsuarioLogueado.IdRol != 2)
             {
@@ -43,12 +48,41 @@ namespace CredenSoftUInuevo.Forms
                 return;
             }
 
+            CargarUltimasPendientes();
+
             // Mostrar datos del usuario
             lblRol.Text = "Rol: " + SesionActual.UsuarioLogueado.Rol.NombreRol;
             lblNombre.Text = "Nombre: " + SesionActual.UsuarioLogueado.Nombre + " " + SesionActual.UsuarioLogueado.Apellido;
             lblSede.Text = "Sede: Aeropuerto Local"; // Temporal hasta tener sede en BD
             lblInfoUsuario.Text = $"{SesionActual.UsuarioLogueado.Nombre} {SesionActual.UsuarioLogueado.Apellido} | {SesionActual.UsuarioLogueado.Rol.NombreRol}";
             lblStatus.Text = "● Sesión activa | Conexión segura";
+        }
+
+        private void CargarUltimasPendientes()
+        {
+            var ultimasPendientes = _solicitudService
+                .ObtenerUltimasPendientes(5)
+                .Select(s => new
+                {
+                    Codigo = s.IdSolicitud,
+                    Titular = s.Usuario != null ? s.Usuario.NombreCompleto : "Sin asignar",
+                    Tipo = s.TipoSolicitud,
+                    Estado = s.Estado,
+                    Fecha = s.FechaSolicitud.ToString("dd/MM/yyyy")
+                })
+                .ToList();
+
+            dgvSolicitudes.AutoGenerateColumns = true;
+            dgvSolicitudes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            // Estilo de encabezado acorde al panel (verde/oscuro del Admin Local)
+            dgvSolicitudes.EnableHeadersVisualStyles = false;
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(12, 82, 68);
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+
+            dgvSolicitudes.DataSource = null;
+            dgvSolicitudes.DataSource = ultimasPendientes;
         }
 
         // =====================================================

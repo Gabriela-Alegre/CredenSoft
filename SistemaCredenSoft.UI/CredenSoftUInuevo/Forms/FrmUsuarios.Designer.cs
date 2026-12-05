@@ -36,10 +36,10 @@
             lblGestionDeUsuarios.AutoSize = true;
             lblGestionDeUsuarios.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGestionDeUsuarios.ForeColor = Color.FromArgb(28, 78, 128);
-            lblGestionDeUsuarios.Location = new Point(46, 24);
-            lblGestionDeUsuarios.Margin = new Padding(6, 0, 6, 0);
+            lblGestionDeUsuarios.Location = new Point(32, 14);
+            lblGestionDeUsuarios.Margin = new Padding(4, 0, 4, 0);
             lblGestionDeUsuarios.Name = "lblGestionDeUsuarios";
-            lblGestionDeUsuarios.Size = new Size(327, 38);
+            lblGestionDeUsuarios.Size = new Size(222, 25);
             lblGestionDeUsuarios.TabIndex = 0;
             lblGestionDeUsuarios.Text = "GESTIÒN DE USUARIOS";
             // 
@@ -47,10 +47,10 @@
             // 
             btnEliminar.BackColor = Color.IndianRed;
             btnEliminar.Font = new Font("Segoe UI", 13F);
-            btnEliminar.Location = new Point(633, 750);
-            btnEliminar.Margin = new Padding(6, 5, 6, 5);
+            btnEliminar.Location = new Point(443, 450);
+            btnEliminar.Margin = new Padding(4, 3, 4, 3);
             btnEliminar.Name = "btnEliminar";
-            btnEliminar.Size = new Size(255, 72);
+            btnEliminar.Size = new Size(178, 43);
             btnEliminar.TabIndex = 2;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = false;
@@ -60,10 +60,10 @@
             // 
             btnEditar.BackColor = Color.DarkSeaGreen;
             btnEditar.Font = new Font("Segoe UI", 13F);
-            btnEditar.Location = new Point(353, 750);
-            btnEditar.Margin = new Padding(6, 5, 6, 5);
+            btnEditar.Location = new Point(247, 450);
+            btnEditar.Margin = new Padding(4, 3, 4, 3);
             btnEditar.Name = "btnEditar";
-            btnEditar.Size = new Size(255, 72);
+            btnEditar.Size = new Size(178, 43);
             btnEditar.TabIndex = 1;
             btnEditar.Text = "Editar";
             btnEditar.UseVisualStyleBackColor = false;
@@ -73,10 +73,10 @@
             // 
             btnNuevo.BackColor = SystemColors.ActiveCaption;
             btnNuevo.Font = new Font("Segoe UI", 13F);
-            btnNuevo.Location = new Point(61, 750);
-            btnNuevo.Margin = new Padding(6, 5, 6, 5);
+            btnNuevo.Location = new Point(43, 450);
+            btnNuevo.Margin = new Padding(4, 3, 4, 3);
             btnNuevo.Name = "btnNuevo";
-            btnNuevo.Size = new Size(255, 72);
+            btnNuevo.Size = new Size(178, 43);
             btnNuevo.TabIndex = 0;
             btnNuevo.Text = "Nuevo";
             btnNuevo.UseVisualStyleBackColor = false;
@@ -89,11 +89,11 @@
             dgvUsuario.BackgroundColor = Color.White;
             dgvUsuario.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvUsuario.Columns.AddRange(new DataGridViewColumn[] { colNombre, colApellido, ColDni, colEmail, colRol, colEstado });
-            dgvUsuario.Location = new Point(46, 97);
-            dgvUsuario.Margin = new Padding(6, 5, 6, 5);
+            dgvUsuario.Location = new Point(32, 58);
+            dgvUsuario.Margin = new Padding(4, 3, 4, 3);
             dgvUsuario.Name = "dgvUsuario";
             dgvUsuario.RowHeadersWidth = 62;
-            dgvUsuario.Size = new Size(1373, 552);
+            dgvUsuario.Size = new Size(961, 331);
             dgvUsuario.TabIndex = 3;
             dgvUsuario.CellContentClick += dgvUsuario_CellContentClick;
             // 
@@ -140,20 +140,20 @@
             // 
             // FrmUsuarios
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1434, 1050);
+            ClientSize = new Size(1004, 529);
             Controls.Add(dgvUsuario);
             Controls.Add(btnNuevo);
             Controls.Add(btnEditar);
             Controls.Add(btnEliminar);
             Controls.Add(lblGestionDeUsuarios);
-            Margin = new Padding(6, 5, 6, 5);
+            Margin = new Padding(4, 3, 4, 3);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FrmUsuarios";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Usuarios - CredenSoft";
-            WindowState = FormWindowState.Maximized;
             Activated += FrmUsuarios_Activated;
             Load += FrmUsuarios_Load;
             ((System.ComponentModel.ISupportInitialize)dgvUsuario).EndInit();

@@ -414,5 +414,23 @@ namespace ServicesNegocio
             }
         }
 
+        /// <summary>
+        /// Obtiene las últimas solicitudes en estado 'Pendiente' ordenadas de la más reciente a la más antigua.
+        /// </summary>
+        public List<Solicitud> ObtenerUltimasPendientes(int cantidad = 5)
+        {
+            using (var context = new CredenSoftContext())
+            {
+                return context.Solicitudes
+                    .Include(s => s.Usuario)
+                    .Include(s => s.ArchivosAdjuntos)
+                    .Where(s => s.Estado != null && s.Estado.ToLower() == "pendiente")
+                    .OrderByDescending(s => s.FechaSolicitud)
+                    .ThenByDescending(s => s.IdSolicitud)
+                    .Take(cantidad)
+                    .ToList();
+            }
+        }
+
     }
 }

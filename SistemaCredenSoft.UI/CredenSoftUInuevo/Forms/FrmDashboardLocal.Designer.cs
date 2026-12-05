@@ -29,32 +29,17 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmDashboardLocal));
-            btnVerCredenciales = new Button();
             lblSede = new Label();
             lblNombre = new Label();
             lblRol = new Label();
-            lblAccionesRápidas = new Label();
             dgvSolicitudes = new DataGridView();
-            colID = new DataGridViewTextBoxColumn();
-            colAgente = new DataGridViewTextBoxColumn();
-            colEstado = new DataGridViewTextBoxColumn();
-            colFecha = new DataGridViewTextBoxColumn();
-            btnValidarSolicitud = new Button();
             lblÚltimasSolicitudes = new Label();
-            groupBox1 = new GroupBox();
-            lblValidacionesdelDía = new Label();
-            lblCredencialesActivas = new Label();
-            lblSolicitudesPendientes = new Label();
-            lblAccesosLocales = new Label();
             label2 = new Label();
             groupBox2 = new GroupBox();
             AdmininLocal = new Panel();
             statusStrip = new StatusStrip();
             lblStatus = new ToolStripStatusLabel();
-            btnGenerarReporte = new Button();
             btnSolicitudes = new Button();
-            btnCredenciales = new Button();
-            btnValidaciones = new Button();
             btnInicio = new Button();
             panelSuperior = new Panel();
             lblInfoUsuario = new Label();
@@ -63,9 +48,7 @@
             btnCerrarSesion = new Button();
             pictureBox1 = new PictureBox();
             btnGestiónDeUsuarios = new Button();
-            btnConfiguración = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvSolicitudes).BeginInit();
-            groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             AdmininLocal.SuspendLayout();
             statusStrip.SuspendLayout();
@@ -73,19 +56,6 @@
             panelMenu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
-            // 
-            // btnVerCredenciales
-            // 
-            btnVerCredenciales.BackColor = Color.Lavender;
-            btnVerCredenciales.FlatStyle = FlatStyle.Flat;
-            btnVerCredenciales.Font = new Font("Segoe UI", 11F);
-            btnVerCredenciales.Location = new Point(26, 457);
-            btnVerCredenciales.Margin = new Padding(2);
-            btnVerCredenciales.Name = "btnVerCredenciales";
-            btnVerCredenciales.Size = new Size(147, 33);
-            btnVerCredenciales.TabIndex = 6;
-            btnVerCredenciales.Text = "Ver Credenciales";
-            btnVerCredenciales.UseVisualStyleBackColor = false;
             // 
             // lblSede
             // 
@@ -120,18 +90,6 @@
             lblRol.TabIndex = 1;
             lblRol.Text = "Rol:";
             // 
-            // lblAccionesRápidas
-            // 
-            lblAccionesRápidas.AutoSize = true;
-            lblAccionesRápidas.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            lblAccionesRápidas.ForeColor = Color.MidnightBlue;
-            lblAccionesRápidas.Location = new Point(26, 409);
-            lblAccionesRápidas.Margin = new Padding(2, 0, 2, 0);
-            lblAccionesRápidas.Name = "lblAccionesRápidas";
-            lblAccionesRápidas.Size = new Size(192, 30);
-            lblAccionesRápidas.TabIndex = 4;
-            lblAccionesRápidas.Text = "Acciones Rápidas";
-            // 
             // dgvSolicitudes
             // 
             dgvSolicitudes.AllowUserToAddRows = false;
@@ -139,7 +97,6 @@
             dgvSolicitudes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSolicitudes.BackgroundColor = Color.White;
             dgvSolicitudes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSolicitudes.Columns.AddRange(new DataGridViewColumn[] { colID, colAgente, colEstado, colFecha });
             dgvSolicitudes.Location = new Point(20, 302);
             dgvSolicitudes.Margin = new Padding(2);
             dgvSolicitudes.Name = "dgvSolicitudes";
@@ -149,48 +106,6 @@
             dgvSolicitudes.Size = new Size(727, 94);
             dgvSolicitudes.TabIndex = 3;
             dgvSolicitudes.CellContentClick += dgvSolicitudes_CellContentClick;
-            // 
-            // colID
-            // 
-            colID.HeaderText = "Código de Solicitud";
-            colID.MinimumWidth = 8;
-            colID.Name = "colID";
-            colID.ReadOnly = true;
-            // 
-            // colAgente
-            // 
-            colAgente.HeaderText = "Agente";
-            colAgente.MinimumWidth = 8;
-            colAgente.Name = "colAgente";
-            colAgente.ReadOnly = true;
-            // 
-            // colEstado
-            // 
-            colEstado.HeaderText = "Estado";
-            colEstado.MinimumWidth = 8;
-            colEstado.Name = "colEstado";
-            colEstado.ReadOnly = true;
-            // 
-            // colFecha
-            // 
-            colFecha.HeaderText = "Fecha";
-            colFecha.MinimumWidth = 8;
-            colFecha.Name = "colFecha";
-            colFecha.ReadOnly = true;
-            // 
-            // btnValidarSolicitud
-            // 
-            btnValidarSolicitud.BackColor = Color.LightSteelBlue;
-            btnValidarSolicitud.FlatStyle = FlatStyle.Flat;
-            btnValidarSolicitud.Font = new Font("Segoe UI", 11F);
-            btnValidarSolicitud.Location = new Point(188, 457);
-            btnValidarSolicitud.Margin = new Padding(2);
-            btnValidarSolicitud.Name = "btnValidarSolicitud";
-            btnValidarSolicitud.Size = new Size(147, 33);
-            btnValidarSolicitud.TabIndex = 5;
-            btnValidarSolicitud.Text = "Validar Solicitud";
-            btnValidarSolicitud.UseVisualStyleBackColor = false;
-            btnValidarSolicitud.Click += btnValidarSolicitud_Click;
             // 
             // lblÚltimasSolicitudes
             // 
@@ -203,66 +118,6 @@
             lblÚltimasSolicitudes.Size = new Size(210, 30);
             lblÚltimasSolicitudes.TabIndex = 2;
             lblÚltimasSolicitudes.Text = "Últimas Solicitudes";
-            // 
-            // groupBox1
-            // 
-            groupBox1.Controls.Add(lblValidacionesdelDía);
-            groupBox1.Controls.Add(lblCredencialesActivas);
-            groupBox1.Controls.Add(lblSolicitudesPendientes);
-            groupBox1.Controls.Add(lblAccesosLocales);
-            groupBox1.Font = new Font("Segoe UI", 10F);
-            groupBox1.Location = new Point(11, 31);
-            groupBox1.Margin = new Padding(2);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Padding = new Padding(2);
-            groupBox1.Size = new Size(350, 209);
-            groupBox1.TabIndex = 1;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "Estado General";
-            // 
-            // lblValidacionesdelDía
-            // 
-            lblValidacionesdelDía.AutoSize = true;
-            lblValidacionesdelDía.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblValidacionesdelDía.Location = new Point(4, 66);
-            lblValidacionesdelDía.Margin = new Padding(2, 0, 2, 0);
-            lblValidacionesdelDía.Name = "lblValidacionesdelDía";
-            lblValidacionesdelDía.Size = new Size(147, 19);
-            lblValidacionesdelDía.TabIndex = 3;
-            lblValidacionesdelDía.Text = "Validaciones del Día:";
-            // 
-            // lblCredencialesActivas
-            // 
-            lblCredencialesActivas.AutoSize = true;
-            lblCredencialesActivas.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblCredencialesActivas.Location = new Point(4, 46);
-            lblCredencialesActivas.Margin = new Padding(2, 0, 2, 0);
-            lblCredencialesActivas.Name = "lblCredencialesActivas";
-            lblCredencialesActivas.Size = new Size(150, 19);
-            lblCredencialesActivas.TabIndex = 2;
-            lblCredencialesActivas.Text = "Credenciales Activas:";
-            // 
-            // lblSolicitudesPendientes
-            // 
-            lblSolicitudesPendientes.AutoSize = true;
-            lblSolicitudesPendientes.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblSolicitudesPendientes.Location = new Point(4, 25);
-            lblSolicitudesPendientes.Margin = new Padding(2, 0, 2, 0);
-            lblSolicitudesPendientes.Name = "lblSolicitudesPendientes";
-            lblSolicitudesPendientes.Size = new Size(162, 19);
-            lblSolicitudesPendientes.TabIndex = 1;
-            lblSolicitudesPendientes.Text = "Solicitudes Pendientes:";
-            // 
-            // lblAccesosLocales
-            // 
-            lblAccesosLocales.AutoSize = true;
-            lblAccesosLocales.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblAccesosLocales.Location = new Point(4, 86);
-            lblAccesosLocales.Margin = new Padding(2, 0, 2, 0);
-            lblAccesosLocales.Name = "lblAccesosLocales";
-            lblAccesosLocales.Size = new Size(119, 19);
-            lblAccesosLocales.TabIndex = 0;
-            lblAccesosLocales.Text = "Accesos Locales:";
             // 
             // label2
             // 
@@ -281,7 +136,7 @@
             groupBox2.Controls.Add(lblSede);
             groupBox2.Controls.Add(lblNombre);
             groupBox2.Controls.Add(lblRol);
-            groupBox2.Location = new Point(382, 31);
+            groupBox2.Location = new Point(18, 43);
             groupBox2.Margin = new Padding(2);
             groupBox2.Name = "groupBox2";
             groupBox2.Padding = new Padding(2);
@@ -295,13 +150,8 @@
             AdmininLocal.BackColor = Color.White;
             AdmininLocal.Controls.Add(statusStrip);
             AdmininLocal.Controls.Add(groupBox2);
-            AdmininLocal.Controls.Add(btnGenerarReporte);
-            AdmininLocal.Controls.Add(btnVerCredenciales);
-            AdmininLocal.Controls.Add(btnValidarSolicitud);
-            AdmininLocal.Controls.Add(lblAccionesRápidas);
             AdmininLocal.Controls.Add(dgvSolicitudes);
             AdmininLocal.Controls.Add(lblÚltimasSolicitudes);
-            AdmininLocal.Controls.Add(groupBox1);
             AdmininLocal.Controls.Add(label2);
             AdmininLocal.Dock = DockStyle.Fill;
             AdmininLocal.Location = new Point(175, 39);
@@ -328,27 +178,13 @@
             lblStatus.Size = new Size(197, 17);
             lblStatus.Text = "● Sistema Online - Conexión Segura";
             // 
-            // btnGenerarReporte
-            // 
-            btnGenerarReporte.BackColor = Color.DarkSeaGreen;
-            btnGenerarReporte.FlatStyle = FlatStyle.Flat;
-            btnGenerarReporte.Font = new Font("Segoe UI", 11F);
-            btnGenerarReporte.Location = new Point(351, 457);
-            btnGenerarReporte.Margin = new Padding(2);
-            btnGenerarReporte.Name = "btnGenerarReporte";
-            btnGenerarReporte.Size = new Size(147, 33);
-            btnGenerarReporte.TabIndex = 7;
-            btnGenerarReporte.Text = "Generar Reporte";
-            btnGenerarReporte.UseVisualStyleBackColor = false;
-            btnGenerarReporte.Click += btnGenerarReporte_Click;
-            // 
             // btnSolicitudes
             // 
             btnSolicitudes.BackColor = Color.DarkSeaGreen;
             btnSolicitudes.FlatAppearance.BorderSize = 0;
             btnSolicitudes.FlatStyle = FlatStyle.Flat;
             btnSolicitudes.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            btnSolicitudes.Location = new Point(0, 148);
+            btnSolicitudes.Location = new Point(-2, 176);
             btnSolicitudes.Margin = new Padding(2);
             btnSolicitudes.Name = "btnSolicitudes";
             btnSolicitudes.Size = new Size(173, 36);
@@ -357,38 +193,6 @@
             btnSolicitudes.TextAlign = ContentAlignment.MiddleLeft;
             btnSolicitudes.UseVisualStyleBackColor = false;
             btnSolicitudes.Click += btnSolicitudes_Click;
-            // 
-            // btnCredenciales
-            // 
-            btnCredenciales.BackColor = Color.DarkSeaGreen;
-            btnCredenciales.FlatAppearance.BorderSize = 0;
-            btnCredenciales.FlatStyle = FlatStyle.Flat;
-            btnCredenciales.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            btnCredenciales.Location = new Point(0, 192);
-            btnCredenciales.Margin = new Padding(2);
-            btnCredenciales.Name = "btnCredenciales";
-            btnCredenciales.Size = new Size(173, 36);
-            btnCredenciales.TabIndex = 5;
-            btnCredenciales.Text = "Credenciales";
-            btnCredenciales.TextAlign = ContentAlignment.MiddleLeft;
-            btnCredenciales.UseVisualStyleBackColor = false;
-            btnCredenciales.Click += btnCredenciales_Click;
-            // 
-            // btnValidaciones
-            // 
-            btnValidaciones.BackColor = Color.DarkSeaGreen;
-            btnValidaciones.FlatAppearance.BorderSize = 0;
-            btnValidaciones.FlatStyle = FlatStyle.Flat;
-            btnValidaciones.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            btnValidaciones.Location = new Point(0, 281);
-            btnValidaciones.Margin = new Padding(2);
-            btnValidaciones.Name = "btnValidaciones";
-            btnValidaciones.Size = new Size(173, 36);
-            btnValidaciones.TabIndex = 2;
-            btnValidaciones.Text = "Validaciones";
-            btnValidaciones.TextAlign = ContentAlignment.MiddleLeft;
-            btnValidaciones.UseVisualStyleBackColor = false;
-            btnValidaciones.Click += btnValidaciones_Click;
             // 
             // btnInicio
             // 
@@ -436,10 +240,7 @@
             panelMenu.Controls.Add(btnCerrarSesion);
             panelMenu.Controls.Add(pictureBox1);
             panelMenu.Controls.Add(btnGestiónDeUsuarios);
-            panelMenu.Controls.Add(btnConfiguración);
             panelMenu.Controls.Add(btnSolicitudes);
-            panelMenu.Controls.Add(btnCredenciales);
-            panelMenu.Controls.Add(btnValidaciones);
             panelMenu.Controls.Add(btnInicio);
             panelMenu.Dock = DockStyle.Left;
             panelMenu.ForeColor = Color.White;
@@ -456,10 +257,10 @@
             btnPerfil.FlatAppearance.BorderSize = 0;
             btnPerfil.FlatStyle = FlatStyle.Flat;
             btnPerfil.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            btnPerfil.Location = new Point(0, 325);
+            btnPerfil.Location = new Point(-2, 239);
             btnPerfil.Margin = new Padding(2);
             btnPerfil.Name = "btnPerfil";
-            btnPerfil.Size = new Size(179, 33);
+            btnPerfil.Size = new Size(173, 33);
             btnPerfil.TabIndex = 11;
             btnPerfil.Text = "Perfil";
             btnPerfil.TextAlign = ContentAlignment.BottomLeft;
@@ -502,7 +303,7 @@
             btnGestiónDeUsuarios.FlatStyle = FlatStyle.Flat;
             btnGestiónDeUsuarios.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnGestiónDeUsuarios.ForeColor = Color.White;
-            btnGestiónDeUsuarios.Location = new Point(0, 103);
+            btnGestiónDeUsuarios.Location = new Point(0, 115);
             btnGestiónDeUsuarios.Margin = new Padding(2);
             btnGestiónDeUsuarios.Name = "btnGestiónDeUsuarios";
             btnGestiónDeUsuarios.Size = new Size(173, 36);
@@ -511,22 +312,6 @@
             btnGestiónDeUsuarios.TextAlign = ContentAlignment.MiddleLeft;
             btnGestiónDeUsuarios.UseVisualStyleBackColor = false;
             btnGestiónDeUsuarios.Click += btnGestiónDeUsuarios_Click;
-            // 
-            // btnConfiguración
-            // 
-            btnConfiguración.BackColor = Color.DarkSeaGreen;
-            btnConfiguración.FlatAppearance.BorderSize = 0;
-            btnConfiguración.FlatStyle = FlatStyle.Flat;
-            btnConfiguración.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            btnConfiguración.Location = new Point(0, 236);
-            btnConfiguración.Margin = new Padding(2);
-            btnConfiguración.Name = "btnConfiguración";
-            btnConfiguración.Size = new Size(173, 36);
-            btnConfiguración.TabIndex = 8;
-            btnConfiguración.Text = "Configuración";
-            btnConfiguración.TextAlign = ContentAlignment.MiddleLeft;
-            btnConfiguración.UseVisualStyleBackColor = false;
-            btnConfiguración.Click += btnConfiguración_Click;
             // 
             // FrmDashboardLocal
             // 
@@ -542,8 +327,6 @@
             WindowState = FormWindowState.Maximized;
             Load += FrmDashboardLocal_Load_1;
             ((System.ComponentModel.ISupportInitialize)dgvSolicitudes).EndInit();
-            groupBox1.ResumeLayout(false);
-            groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
             AdmininLocal.ResumeLayout(false);
@@ -558,32 +341,19 @@
         }
 
         #endregion
-
-        private Button btnVerCredenciales;
         private Label lblSede;
         private Label lblNombre;
         private Label lblRol;
-        private Label lblAccionesRápidas;
         private DataGridView dgvSolicitudes;
         private DataGridViewTextBoxColumn colTipo;
-        private Button btnValidarSolicitud;
         private Label lblÚltimasSolicitudes;
-        private GroupBox groupBox1;
-        private Label lblValidacionesdelDía;
-        private Label lblCredencialesActivas;
-        private Label lblSolicitudesPendientes;
-        private Label lblAccesosLocales;
         private Label label2;
         private GroupBox groupBox2;
         private Panel AdmininLocal;
-        private Button btnGenerarReporte;
         private Button btnSolicitudes;
-        private Button btnCredenciales;
-        private Button btnValidaciones;
         private Button btnInicio;
         private Panel panelSuperior;
         private Panel panelMenu;
-        private Button btnConfiguración;
         private PictureBox pictureBox1;
         private Button btnCerrarSesion;
         private Button btnGestiónDeUsuarios;
@@ -591,9 +361,5 @@
         private StatusStrip statusStrip;
         private ToolStripStatusLabel lblStatus;
         private Button btnPerfil;
-        private DataGridViewTextBoxColumn colID;
-        private DataGridViewTextBoxColumn colAgente;
-        private DataGridViewTextBoxColumn colEstado;
-        private DataGridViewTextBoxColumn colFecha;
     }
 }
