@@ -136,6 +136,7 @@ namespace CredenSoftUInuevo.Forms
         private void FrmAltaSolicitud_Load(object sender, EventArgs e)
         {
             CargarTiposSolicitud();
+            CargarCargosPSA();
             ConfigurarEventosSectores();
 
 
@@ -252,7 +253,11 @@ namespace CredenSoftUInuevo.Forms
             txtAnexoCLocalidad.TextChanged += (s, e) => errorProvider1.SetError(txtAnexoCLocalidad, "");
             txtAnexoCAeropuerto.TextChanged += (s, e) => errorProvider1.SetError(txtAnexoCAeropuerto, "");
             txtAnexoCNotaPermiso.TextChanged += (s, e) => errorProvider1.SetError(txtAnexoCNotaPermiso, "");
-            txtAnexoCCargo.TextChanged += (s, e) => errorProvider1.SetError(txtAnexoCCargo, "");
+            cmbAnexoCCargo.SelectedIndexChanged += (s, e) =>
+            {
+                if (cmbAnexoCCargo.SelectedIndex > 0)
+                    errorProvider1.SetError(cmbAnexoCCargo, "");
+            };
             txtRutaArchivo.TextChanged += (s, e) => errorProvider1.SetError(txtRutaArchivo, "");
 
             txtSector1CJustif.TextChanged += (s, e) => errorProvider1.SetError(txtSector1CJustif, "");
@@ -303,6 +308,28 @@ namespace CredenSoftUInuevo.Forms
             }
         }
 
+        private void CargarCargosPSA()
+        {
+            var cargos = new List<string>
+    {
+        "-- Seleccione Función o Cargo --",
+        "Oficial Ayudante",
+        "Oficial Principal",
+        "Oficial Mayor",
+        "Oficial Jefe",
+        "Subinspector",
+        "Inspector",
+        "Comisionado Mayor",
+        "Comisionado General",
+        "Agente de Control y Registro (AVSEC)",
+        "Jefe de Turno / Guardia",
+        "Operador de Escáner / Rayos X",
+        "Personal Administrativo"
+    };
+
+            cmbAnexoCCargo.DataSource = cargos;
+            cmbAnexoCCargo.SelectedIndex = 0;
+        }
 
         // =====================================================
         // CONFIGURAR EVENTOS DE SECTORES
@@ -516,16 +543,16 @@ namespace CredenSoftUInuevo.Forms
             }
 
             // 7. Cargo y Función
-            if (string.IsNullOrWhiteSpace(txtAnexoCCargo.Text))
+            if (cmbAnexoCCargo.SelectedIndex <= 0)
             {
-                errorProvider1.SetError(txtAnexoCCargo, "Complete este campo");
+                errorProvider1.SetError(cmbAnexoCCargo, "Seleccione una opción");
                 MessageBox.Show("El campo Cargo/Función es obligatorio.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtAnexoCCargo.Focus();
+                cmbAnexoCCargo.Focus();
                 return false;
             }
             else
             {
-                errorProvider1.SetError(txtAnexoCCargo, "");
+                errorProvider1.SetError(cmbAnexoCCargo, "");
             }
 
             // 8. Justificaciones de Sectores
@@ -839,7 +866,7 @@ namespace CredenSoftUInuevo.Forms
             detalle.EstadoCivil = cmbAnexoCEstadoCivil.SelectedItem?.ToString() ?? "";
             detalle.LugarNacimiento = txtAnexoCLugarNac.Text.Trim();
             detalle.FechaNacimiento = dtpAnexoCFechaNac.Value;
-            detalle.CargoFuncion = txtAnexoCCargo.Text.Trim();
+            detalle.CargoFuncion = cmbAnexoCCargo.SelectedIndex > 0? cmbAnexoCCargo.SelectedItem?.ToString() ?? "": "";
             detalle.Calle = txtAnexoCCalle.Text.Trim();
             detalle.Nro = txtAnexoCNro.Text.Trim();
             detalle.Depto = txtAnexoCDepto.Text.Trim();
@@ -891,7 +918,7 @@ namespace CredenSoftUInuevo.Forms
             cmbAnexoCEstadoCivil.SelectedItem = detalle.EstadoCivil;
             txtAnexoCLugarNac.Text = detalle.LugarNacimiento;
             dtpAnexoCFechaNac.Value = detalle.FechaNacimiento != default ? detalle.FechaNacimiento : DateTime.Now;
-            txtAnexoCCargo.Text = detalle.CargoFuncion;
+            SeleccionarCargoEnCombo(detalle.CargoFuncion);
 
             // Domicilio y Contacto
             txtAnexoCCalle.Text = detalle.Calle;
@@ -960,6 +987,35 @@ namespace CredenSoftUInuevo.Forms
 
 
         }
+
+        private void SeleccionarCargoEnCombo(string cargoGuardado)
+        {
+            if (string.IsNullOrWhiteSpace(cargoGuardado))
+            {
+                cmbAnexoCCargo.SelectedIndex = 0;
+                return;
+            }
+
+            int indice = cmbAnexoCCargo.FindStringExact(cargoGuardado.Trim());
+
+            if (indice != -1)
+            {
+                cmbAnexoCCargo.SelectedIndex = indice;
+            }
+            else
+            {
+                var listaActual = cmbAnexoCCargo.DataSource as List<string> ?? new List<string>();
+                var nuevaLista = new List<string>(listaActual);
+                if (!nuevaLista.Contains(cargoGuardado.Trim()))
+                {
+                    nuevaLista.Add(cargoGuardado.Trim());
+                }
+                cmbAnexoCCargo.DataSource = null;
+                cmbAnexoCCargo.DataSource = nuevaLista;
+                cmbAnexoCCargo.SelectedItem = cargoGuardado.Trim();
+            }
+        }
+
         private void btnVerDoc_Click(object sender, EventArgs e)
         {
             // Verificamos que la ruta no esté vacía y que el archivo exista físicamente en la PC

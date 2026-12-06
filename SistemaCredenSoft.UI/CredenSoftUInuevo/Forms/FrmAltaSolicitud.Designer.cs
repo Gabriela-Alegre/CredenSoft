@@ -130,6 +130,7 @@ namespace CredenSoftUInuevo.Forms
             label7 = new Label();
             txtRutaArchivo = new TextBox();
             panelSeccion4 = new Panel();
+            cmbAnexoCCargo = new ComboBox();
             label78 = new Label();
             label77 = new Label();
             label76 = new Label();
@@ -151,7 +152,6 @@ namespace CredenSoftUInuevo.Forms
             chkSectorC3 = new CheckBox();
             chkSectorC2 = new CheckBox();
             chkSectorC1 = new CheckBox();
-            txtAnexoCCargo = new TextBox();
             label62 = new Label();
             panel4 = new Panel();
             label70 = new Label();
@@ -1357,6 +1357,7 @@ namespace CredenSoftUInuevo.Forms
             // 
             panelSeccion4.BackColor = SystemColors.Window;
             panelSeccion4.BorderStyle = BorderStyle.FixedSingle;
+            panelSeccion4.Controls.Add(cmbAnexoCCargo);
             panelSeccion4.Controls.Add(label78);
             panelSeccion4.Controls.Add(label77);
             panelSeccion4.Controls.Add(label76);
@@ -1375,7 +1376,6 @@ namespace CredenSoftUInuevo.Forms
             panelSeccion4.Controls.Add(chkSectorC3);
             panelSeccion4.Controls.Add(chkSectorC2);
             panelSeccion4.Controls.Add(chkSectorC1);
-            panelSeccion4.Controls.Add(txtAnexoCCargo);
             panelSeccion4.Controls.Add(label62);
             panelSeccion4.Controls.Add(panel4);
             panelSeccion4.Controls.Add(lblAnexoCAeropuerto);
@@ -1386,6 +1386,15 @@ namespace CredenSoftUInuevo.Forms
             panelSeccion4.Name = "panelSeccion4";
             panelSeccion4.Size = new Size(616, 368);
             panelSeccion4.TabIndex = 3;
+            // 
+            // cmbAnexoCCargo
+            // 
+            cmbAnexoCCargo.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbAnexoCCargo.FormattingEnabled = true;
+            cmbAnexoCCargo.Location = new Point(130, 91);
+            cmbAnexoCCargo.Name = "cmbAnexoCCargo";
+            cmbAnexoCCargo.Size = new Size(282, 25);
+            cmbAnexoCCargo.TabIndex = 98;
             // 
             // label78
             // 
@@ -1588,14 +1597,6 @@ namespace CredenSoftUInuevo.Forms
             chkSectorC1.TabIndex = 80;
             chkSectorC1.Text = "Sector 1";
             chkSectorC1.UseVisualStyleBackColor = true;
-            // 
-            // txtAnexoCCargo
-            // 
-            txtAnexoCCargo.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtAnexoCCargo.Location = new Point(130, 88);
-            txtAnexoCCargo.Name = "txtAnexoCCargo";
-            txtAnexoCCargo.Size = new Size(419, 25);
-            txtAnexoCCargo.TabIndex = 78;
             // 
             // label62
             // 
@@ -2757,7 +2758,6 @@ namespace CredenSoftUInuevo.Forms
         private CheckBox chkSectorC3;
         private CheckBox chkSectorC2;
         private CheckBox chkSectorC1;
-        private TextBox txtAnexoCCargo;
         private Label label62;
         private Panel panelSeccion4AnexoE;
         private Label label75;
@@ -2874,5 +2874,6 @@ namespace CredenSoftUInuevo.Forms
         private Label label89;
         private Label label90;
         private Button btnVerDoc;
+        private ComboBox cmbAnexoCCargo;
     }
 }
