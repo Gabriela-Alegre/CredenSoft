@@ -37,6 +37,7 @@
             label5 = new Label();
             label4 = new Label();
             btnGenerarInforme = new Button();
+            btnLimpiarFiltros = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvSolicitudes).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -267,11 +268,22 @@
             btnGenerarInforme.UseVisualStyleBackColor = false;
             btnGenerarInforme.Click += btnGenerarInforme_Click;
             // 
+            // btnLimpiarFiltros
+            // 
+            btnLimpiarFiltros.Location = new Point(716, 81);
+            btnLimpiarFiltros.Name = "btnLimpiarFiltros";
+            btnLimpiarFiltros.Size = new Size(126, 28);
+            btnLimpiarFiltros.TabIndex = 15;
+            btnLimpiarFiltros.Text = "Limpiar Filtros";
+            btnLimpiarFiltros.UseVisualStyleBackColor = true;
+            btnLimpiarFiltros.Click += btnLimpiarFiltros_Click;
+            // 
             // FrmSolicitud
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(875, 497);
+            Controls.Add(btnLimpiarFiltros);
             Controls.Add(btnGenerarInforme);
             Controls.Add(panel2);
             Controls.Add(panel1);
@@ -321,5 +333,6 @@
         private DateTimePicker dtpDesde;
         private DateTimePicker dtpHasta;
         private Button btnGenerarInforme;
+        private Button btnLimpiarFiltros;
     }
 }

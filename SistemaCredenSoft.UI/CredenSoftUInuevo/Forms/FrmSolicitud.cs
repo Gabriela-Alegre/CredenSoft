@@ -6,6 +6,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using System.Linq;
 
 namespace CredenSoftUInuevo.Forms
 {
@@ -19,6 +20,8 @@ namespace CredenSoftUInuevo.Forms
         // NUEVAS VARIABLES DE SESIÓN
         private string _rolUsuario;
         private int _idUsuarioLogueado;
+        private bool _inicializandoControles = false;
+        private bool _filtroFechaActivo = false;
 
 
         public FrmSolicitud(string rolUsuario, int idUsuarioLogueado)
@@ -80,18 +83,21 @@ namespace CredenSoftUInuevo.Forms
             dgvSolicitudes.CellFormatting += dgvSolicitudes_CellFormatting;
             dgvSolicitudes.CellContentClick += dgvSolicitudes_CellContentClick;
 
-            // APLICAR RESTRICCIONES VISUALES SEGÚN EL ROL
+            _inicializandoControles = true;
             ConfigurarInterfazSegunRol();
 
             if (cmbEstado.Items.Count > 0)
             {
                 cmbEstado.SelectedIndex = 0;
             }
+            _inicializandoControles = false;
 
             CargarGrilla();
-            // Conectamos el evento TextChanged por código para asegurarnos de que funcione al instante
+
             txtBuscarDni.TextChanged += txtBuscarDni_TextChanged;
-            cmbEstado.SelectedIndexChanged += cmbEstado_SelectedIndexChanged; // <--- ¡Acá lo conectás!
+            cmbEstado.SelectedIndexChanged += cmbEstado_SelectedIndexChanged;
+            dtpDesde.ValueChanged += dtpDesde_ValueChanged;
+            dtpHasta.ValueChanged += dtpHasta_ValueChanged;
 
         }
 
@@ -202,13 +208,6 @@ namespace CredenSoftUInuevo.Forms
                     }
                 }
 
-                // APLICAR RESTRICCIONES VISUALES SEGÚN EL ROL
-                ConfigurarInterfazSegunRol();
-
-                if (cmbEstado.Items.Count > 0)
-                {
-                    cmbEstado.SelectedIndex = 0;
-                }
 
                 // 2. Ocultar columnas técnicas que no deben verse
                 // 2. Mostrar la columna del ID de la solicitud y ubicarla primera
@@ -347,6 +346,7 @@ namespace CredenSoftUInuevo.Forms
             // 👉 LLAMADA ÚNICA AL MÉTODO DE ORDENAMIENTO
             // =====================================================
             OrdenarColumnas();
+            OcultarColumnasTecnicas();
         }
 
         private void dgvSolicitudes_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -731,78 +731,13 @@ namespace CredenSoftUInuevo.Forms
         // =====================================================
         private void btnBuscarDni_Click(object sender, EventArgs e)
         {
-            try
-            {
-                string dniBuscado = txtBuscarDni.Text.Trim();
-
-                // Si la caja de texto está vacía, recargamos la grilla completa aplicando el filtro general del rol
-                if (string.IsNullOrEmpty(dniBuscado))
-                {
-                    CargarGrilla();
-                    return;
-                }
-
-                // Buscamos por DNI utilizando el servicio existente
-                var listaFiltrada = _solicitudService.ObtenerPorDni(dniBuscado);
-                OrdenarColumnas();
-
-                if (listaFiltrada == null || listaFiltrada.Count == 0)
-                {
-                    MessageBox.Show("No se encontraron solicitudes asociadas a ese DNI.", "Sin resultados",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    dgvSolicitudes.DataSource = null;
-                    return;
-                }
-
-                // APLICAR RESTRICCIÓN DE ESTADOS SEGÚN EL ROL
-                if (_rolUsuario == "Administrador Central")
-                {
-                    listaFiltrada = listaFiltrada
-                        .Where(s => s.Estado != null &&
-                                   (s.Estado.Equals("Pendiente de revisión", StringComparison.OrdinalIgnoreCase) ||
-                                    s.Estado.Equals("Aprobado", StringComparison.OrdinalIgnoreCase) ||
-                                    s.Estado.Equals("Rechazado", StringComparison.OrdinalIgnoreCase)))
-                        .ToList();
-                }
-                else if (_rolUsuario == "Agente")
-                {
-                    listaFiltrada = listaFiltrada
-                        .Where(s => s.IdUsuario == _idUsuarioLogueado &&
-                                    s.Estado != null && !s.Estado.Equals("Inactivo", StringComparison.OrdinalIgnoreCase))
-                        .ToList();
-                }
-                else
-                {
-                    // Admin Local
-                    listaFiltrada = listaFiltrada
-                        .Where(s => s.Estado != null && !s.Estado.Equals("Inactivo", StringComparison.OrdinalIgnoreCase))
-                        .ToList();
-                }
-
-                if (listaFiltrada.Count == 0)
-                {
-                    MessageBox.Show("No se encontraron solicitudes con ese DNI dentro de los estados permitidos para su rol.", "Sin resultados",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    dgvSolicitudes.DataSource = null;
-                    return;
-                }
-
-                dgvSolicitudes.DataSource = listaFiltrada;
-                OrdenarColumnas();
-                OcultarColumnasTecnicas();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al realizar la búsqueda: " + ex.Message, "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            AplicarFiltros(mostrarMensajeSinResultados: true);
         }
         private void txtBuscarDni_TextChanged(object sender, EventArgs e)
         {
-            // Si el usuario borró todo y el textbox quedó vacío, recargamos la grilla completa al instante
             if (string.IsNullOrWhiteSpace(txtBuscarDni.Text))
             {
-                CargarGrilla();
+                AplicarFiltros(mostrarMensajeSinResultados: false);
             }
         }
 
@@ -814,92 +749,126 @@ namespace CredenSoftUInuevo.Forms
         private void cmbEstado_SelectedIndexChanged(object sender, EventArgs e)
         {
 
-
-            try
-            {
-                string estadoSeleccionado = cmbEstado.SelectedItem?.ToString();
-
-                if (_rolUsuario == "Agente")
-                {
-                    var misSolicitudes = _solicitudService.ObtenerSolicitudesPorUsuario(_idUsuarioLogueado);
-
-
-                    if (string.IsNullOrEmpty(estadoSeleccionado) || estadoSeleccionado.Equals("Todos", StringComparison.OrdinalIgnoreCase))
-                    {
-                        // Por defecto "Todos" para el agente excluye inactivos
-                        dgvSolicitudes.DataSource = misSolicitudes
-                            .Where(s => s.Estado != null && !s.Estado.Equals("Inactivo", StringComparison.OrdinalIgnoreCase))
-                            .ToList();
-                    }
-                    else
-                    {
-                        // Si selecciona explícitamente "Inactivo" u otro estado, filtra exacto
-                        dgvSolicitudes.DataSource = misSolicitudes
-                            .Where(s => s.Estado != null && s.Estado.Equals(estadoSeleccionado, StringComparison.OrdinalIgnoreCase))
-                            .ToList();
-                    }
-                }
-                else
-                {
-                    // Lógica para administradores
-                    var todas = _solicitudService.ObtenerTodas();
-
-                    if (_rolUsuario == "Administrador Central")
-                    {
-                        if (string.IsNullOrEmpty(estadoSeleccionado) || estadoSeleccionado.Equals("Todos", StringComparison.OrdinalIgnoreCase))
-                        {
-                            // Si el Admin Central selecciona "Todos", filtramos estrictamente solo los 3 estados permitidos para él
-                            dgvSolicitudes.DataSource = todas
-                                .Where(s => s.Estado != null &&
-                                           (s.Estado.Equals("Pendiente de revisión", StringComparison.OrdinalIgnoreCase) ||
-                                            s.Estado.Equals("Aprobado", StringComparison.OrdinalIgnoreCase) ||
-                                            s.Estado.Equals("Rechazado", StringComparison.OrdinalIgnoreCase)))
-                                .ToList();
-                        }
-                        else
-                        {
-                            // Si selecciona un estado específico (ej. Aprobado o Rechazado), respeta ese filtro
-                            dgvSolicitudes.DataSource = todas
-                                .Where(s => s.Estado != null && s.Estado.Equals(estadoSeleccionado, StringComparison.OrdinalIgnoreCase))
-                                .ToList();
-                        }
-                    }
-                    else
-                    {
-                        // Lógica existente para Administrador Local
-                        if (string.IsNullOrEmpty(estadoSeleccionado) || estadoSeleccionado.Equals("Todos", StringComparison.OrdinalIgnoreCase))
-                        {
-                            dgvSolicitudes.DataSource = todas
-                                .Where(s => s.Estado != null && !s.Estado.Equals("Inactivo", StringComparison.OrdinalIgnoreCase))
-                                .ToList();
-                        }
-                        else
-                        {
-                            var listaFiltrada = _solicitudService.ObtenerPorEstado(estadoSeleccionado);
-                            dgvSolicitudes.DataSource = listaFiltrada;
-                        }
-                    }
-                }
-                OrdenarColumnas();
-                OcultarColumnasTecnicas();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al filtrar por estado: " + ex.Message, "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            AplicarFiltros(mostrarMensajeSinResultados: false);
         }
 
 
         private void OcultarColumnasTecnicas()
         {
-            
+
 
             if (dgvSolicitudes.Columns["IdUsuario"] != null)
                 dgvSolicitudes.Columns["IdUsuario"].Visible = false;
 
             if (dgvSolicitudes.Columns["ArchivosAdjuntos"] != null)
                 dgvSolicitudes.Columns["ArchivosAdjuntos"].Visible = false;
+        }
+
+
+        private void AplicarFiltros(bool mostrarMensajeSinResultados = true)
+        {
+            if (_inicializandoControles) return;
+
+            try
+            {
+                // 1. Obtener base según el rol
+                List<Solicitud> consulta = _rolUsuario == "Agente"
+                    ? _solicitudService.ObtenerSolicitudesPorUsuario(_idUsuarioLogueado)
+                    : _solicitudService.ObtenerTodas();
+
+                if (consulta == null)
+                {
+                    consulta = new List<Solicitud>();
+                }
+
+                // 2. Restricción base de estados según rol
+                string estadoSeleccionado = cmbEstado.SelectedItem?.ToString()?.Trim();
+                bool esTodos = string.IsNullOrWhiteSpace(estadoSeleccionado) ||
+                               estadoSeleccionado.Equals("Todos", StringComparison.OrdinalIgnoreCase);
+
+                if (_rolUsuario == "Administrador Central")
+                {
+                    consulta = consulta
+                        .Where(s => s.Estado != null &&
+                                   (s.Estado.Equals("Pendiente de revisión", StringComparison.OrdinalIgnoreCase) ||
+                                    s.Estado.Equals("Aprobado", StringComparison.OrdinalIgnoreCase) ||
+                                    s.Estado.Equals("Rechazado", StringComparison.OrdinalIgnoreCase)))
+                        .ToList();
+                }
+                else if (esTodos)
+                {
+                    // Agente y Administrador Local: "Todos" excluye Inactivos por defecto
+                    consulta = consulta
+                        .Where(s => s.Estado != null &&
+                                   !s.Estado.Equals("Inactivo", StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+                }
+
+                // 3. Filtro concatenado por DNI
+                string dniBuscado = txtBuscarDni.Text.Trim();
+                if (!string.IsNullOrEmpty(dniBuscado))
+                {
+                    consulta = consulta
+                        .Where(s => s.Usuario != null &&
+                                   !string.IsNullOrEmpty(s.Usuario.Dni) &&
+                                   s.Usuario.Dni.Contains(dniBuscado, StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+                }
+
+                // 4. Filtro concatenado por Estado
+                if (!esTodos)
+                {
+                    consulta = consulta
+                        .Where(s => s.Estado != null &&
+                                   s.Estado.Trim().Equals(estadoSeleccionado, StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+                }
+
+                // 5. Filtro concatenado por Fechas SOLO si el usuario tocó dtpDesde o dtpHasta
+                if (_filtroFechaActivo)
+                {
+                    DateTime fechaDesde = dtpDesde.Value.Date;
+                    DateTime fechaHasta = dtpHasta.Value.Date.AddDays(1).AddTicks(-1);
+
+                    if (fechaDesde > fechaHasta)
+                    {
+                        MessageBox.Show(
+                            "La fecha inicial no puede ser mayor a la fecha final.",
+                            "Validación de Fechas",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    consulta = consulta
+                        .Where(s => s.FechaSolicitud >= fechaDesde && s.FechaSolicitud <= fechaHasta)
+                        .ToList();
+                }
+
+                // 6. Actualizar grilla manteniendo orden y visibilidad
+                dgvSolicitudes.DataSource = null;
+                dgvSolicitudes.DataSource = consulta;
+
+                OrdenarColumnas();
+                OcultarColumnasTecnicas();
+
+                if (consulta.Count == 0 && mostrarMensajeSinResultados)
+                {
+                    MessageBox.Show(
+                        "No se encontraron solicitudes que coincidan con los filtros seleccionados.",
+                        "Sin resultados",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error al aplicar los filtros: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         // =====================================================
@@ -1002,7 +971,7 @@ namespace CredenSoftUInuevo.Forms
         private void OrdenarColumnas()
         {
 
-            
+
             // 1. Ocultar las columnas técnicas si existen (EXCEPTO IdSolicitud)
             if (dgvSolicitudes.Columns["IdSolicitud"] != null)
             {
@@ -1042,71 +1011,19 @@ namespace CredenSoftUInuevo.Forms
         // =====================================================
         private void dtpDesde_ValueChanged(object sender, EventArgs e)
         {
-            AplicarFiltroFechasAutomatico();
+            if (_inicializandoControles) return;
+            _filtroFechaActivo = true;
+            AplicarFiltros(mostrarMensajeSinResultados: false);
         }
 
         private void dtpHasta_ValueChanged(object sender, EventArgs e)
         {
-            AplicarFiltroFechasAutomatico();
+            if (_inicializandoControles) return;
+            _filtroFechaActivo = true;
+            AplicarFiltros(mostrarMensajeSinResultados: false);
         }
 
-        private void AplicarFiltroFechasAutomatico()
-        {
-            try
-            {
-                // 1. Tomar y formatear el rango completo del día
-                DateTime fechaDesde = dtpDesde.Value.Date;
-                DateTime fechaHasta = dtpHasta.Value.Date.AddDays(1).AddSeconds(-1);
 
-                // 2. Validar que la fecha "Desde" no sea mayor que la fecha "Hasta"
-                if (fechaDesde > fechaHasta)
-                {
-                    MessageBox.Show("La fecha inicial no puede ser mayor a la fecha final.",
-                                    "Validación de Fechas",
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Warning);
-                    return; // Bloquea y frena la ejecución para que no busque
-                }
-
-                List<Solicitud> listaFiltrada;
-
-                // 3. Aplicar el filtro según el rol (igual que hacés en CargarGrilla)
-                if (_rolUsuario == "Agente")
-                {
-                    listaFiltrada = _solicitudService.ObtenerPorUsuarioYFecha(_idUsuarioLogueado, fechaDesde, fechaHasta)
-                        .Where(s => s.Estado != null && !s.Estado.Equals("Inactivo", StringComparison.OrdinalIgnoreCase))
-                        .ToList();
-                }
-                else
-                {
-                    listaFiltrada = _solicitudService.ObtenerPorFecha(fechaDesde, fechaHasta)
-                        .Where(s => s.Estado != null && !s.Estado.Equals("Inactivo", StringComparison.OrdinalIgnoreCase))
-                        .ToList();
-                }
-
-                // 4. 👉 Validar si no hay registros en el rango seleccionado
-                if (listaFiltrada == null || listaFiltrada.Count == 0)
-                {
-                    dgvSolicitudes.DataSource = null; // Limpiamos la grilla para que no queden datos viejos
-                    MessageBox.Show("No hay registros de solicitud en ese rango de fechas.",
-                                    "Sin resultados",
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Information);
-                    return;
-                }
-                // 5. Refrescar la grilla
-                dgvSolicitudes.DataSource = null;
-                dgvSolicitudes.DataSource = listaFiltrada;
-
-                // Asegurar orden y visibilidad de columnas
-                OrdenarColumnas();
-                OcultarColumnasTecnicas();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al filtrar por fechas: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
 
         private void btnGenerarInforme_Click(object sender, EventArgs e)
         {
@@ -1123,6 +1040,26 @@ namespace CredenSoftUInuevo.Forms
                 MessageBox.Show("Error al abrir el Informe Gerencial: " + ex.Message,
                                 "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void btnLimpiarFiltros_Click(object sender, EventArgs e)
+        {
+            _inicializandoControles = true;
+
+            txtBuscarDni.Clear();
+
+            if (cmbEstado.Items.Count > 0)
+            {
+                cmbEstado.SelectedIndex = 0; // "Todos"
+            }
+
+            _filtroFechaActivo = false;
+            dtpDesde.Value = DateTime.Today;
+            dtpHasta.Value = DateTime.Today;
+
+            _inicializandoControles = false;
+
+            AplicarFiltros(mostrarMensajeSinResultados: false);
         }
     }
 }
