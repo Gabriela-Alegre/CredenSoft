@@ -236,10 +236,11 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            label1.Location = new Point(219, 293);
+            label1.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.DimGray;
+            label1.Location = new Point(247, 293);
             label1.Name = "label1";
-            label1.Size = new Size(83, 15);
+            label1.Size = new Size(79, 15);
             label1.TabIndex = 10;
             label1.Text = "(Vista Rápida)";
             // 
@@ -328,9 +329,9 @@
             lblÚltimasSolicitudes.Location = new Point(14, 281);
             lblÚltimasSolicitudes.Margin = new Padding(2, 0, 2, 0);
             lblÚltimasSolicitudes.Name = "lblÚltimasSolicitudes";
-            lblÚltimasSolicitudes.Size = new Size(210, 30);
+            lblÚltimasSolicitudes.Size = new Size(228, 30);
             lblÚltimasSolicitudes.TabIndex = 3;
-            lblÚltimasSolicitudes.Text = "Últimas Solicitudes";
+            lblÚltimasSolicitudes.Text = "Solicitudes Resueltas";
             // 
             // groupDatosUsuario
             // 

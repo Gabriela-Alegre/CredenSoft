@@ -748,7 +748,30 @@ namespace CredenSoftUInuevo.Forms
                             }
                         }
 
+                        // --- REEMPLAZÁ DESDE AQUÍ: ---
+                        string estadoInicial = string.IsNullOrWhiteSpace(nuevaSolicitud.Estado)
+                            ? "Pendiente"
+                            : nuevaSolicitud.Estado;
+                        nuevaSolicitud.Estado = estadoInicial;
+
                         context.Solicitudes.Add(nuevaSolicitud);
+                        context.SaveChanges(); // Genera nuevaSolicitud.IdSolicitud en la BD
+
+                        int idUsuarioHistorial = SesionActual.UsuarioLogueado?.IdUsuario > 0
+                            ? SesionActual.UsuarioLogueado.IdUsuario
+                            : idUsuarioParaGuardar;
+
+                        if (idUsuarioHistorial > 0)
+                        {
+                            context.HistorialEstados.Add(new HistorialEstado
+                            {
+                                IdSolicitud = nuevaSolicitud.IdSolicitud,
+                                IdUsuario = idUsuarioHistorial,
+                                Estado = estadoInicial,
+                                FechaCambio = DateTime.Now
+                            });
+                        }
+                        // --- HASTA AQUÍ (no borres lo que sigue abajo) ---
                     }
 
                     // Guardado final unificado para ambos casos
@@ -764,6 +787,7 @@ namespace CredenSoftUInuevo.Forms
                 MessageBox.Show($"Error al guardar: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        
 
 
         // =====================================================

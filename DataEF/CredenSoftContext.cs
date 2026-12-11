@@ -16,7 +16,7 @@ namespace DataEF // Esto le dice a Visual Studio que este archivo vive en la car
         public DbSet<Credencial> Credenciales { get; set; }
         public DbSet<DetalleAnexoC> DetallesAnexoC { get; set; }
         public DbSet<DetalleAnexoE> DetallesAnexoE { get; set; }
-
+        public DbSet<HistorialEstado> HistorialEstados { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
@@ -35,6 +35,7 @@ namespace DataEF // Esto le dice a Visual Studio que este archivo vive en la car
             modelBuilder.Entity<Credencial>().ToTable("credenciales");
             modelBuilder.Entity<DetalleAnexoC>().ToTable("detalles_anexo_c");
             modelBuilder.Entity<DetalleAnexoE>().ToTable("detalles_anexo_e");
+            modelBuilder.Entity<HistorialEstado>().ToTable("historial_estados");
         }
     }
 }

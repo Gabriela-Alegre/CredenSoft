@@ -186,7 +186,7 @@ namespace CredenSoftUInuevo.Forms
 
         private void btnNuevaSolicitud_Click(object sender, EventArgs e)
         {
-            FrmSolicitud frm = new FrmSolicitud();
+            FrmAltaSolicitud frm = new FrmAltaSolicitud();
             frm.ShowDialog();
         }
 

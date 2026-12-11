@@ -26,10 +26,31 @@ namespace ServicesNegocio
 
             nuevaSolicitud.FechaSolicitud = DateTime.Now;
 
+            if (string.IsNullOrWhiteSpace(nuevaSolicitud.Estado))
+            {
+                nuevaSolicitud.Estado = "Pendiente";
+            }
+
+            int idUsuarioAccion = nuevaSolicitud.IdUsuario > 0
+                ? nuevaSolicitud.IdUsuario
+                : (SesionActual.UsuarioLogueado?.IdUsuario ?? 0);
+
             using (var context = new CredenSoftContext())
             {
                 context.Solicitudes.Add(nuevaSolicitud);
-                context.SaveChanges();
+                context.SaveChanges(); // Genera nuevaSolicitud.IdSolicitud en la BD
+
+                if (idUsuarioAccion > 0)
+                {
+                    context.HistorialEstados.Add(new HistorialEstado
+                    {
+                        IdSolicitud = nuevaSolicitud.IdSolicitud,
+                        IdUsuario = idUsuarioAccion,
+                        Estado = nuevaSolicitud.Estado,
+                        FechaCambio = DateTime.Now
+                    });
+                    context.SaveChanges();
+                }
             }
         }
 
@@ -139,14 +160,17 @@ namespace ServicesNegocio
                     throw new Exception("Solicitud no encontrada.");
                 }
 
-                string estadoActual = (solicitud.Estado ?? string.Empty).Trim();
-
-                if (!estadoActual.Equals("Pendiente", StringComparison.OrdinalIgnoreCase))
-                {
-                    throw new Exception("Solo se puede realizar esta acción cuando la solicitud se encuentre en estado Pendiente.");
-                }
-
                 solicitud.Estado = "Inactivo";
+
+                int idUsuarioAccion = SesionActual.UsuarioLogueado?.IdUsuario ?? solicitud.IdUsuario;
+                context.HistorialEstados.Add(new HistorialEstado
+                {
+                    IdSolicitud = solicitud.IdSolicitud,
+                    IdUsuario = idUsuarioAccion,
+                    Estado = "Inactivo",
+                    FechaCambio = DateTime.Now
+                });
+
                 context.SaveChanges();
             }
         }
@@ -154,6 +178,31 @@ namespace ServicesNegocio
         /// HU16 / Transición del Admin Local: Cambia el estado de 'Pendiente' a 'Pendiente de revisión'
         /// para que el Administrador Central pueda visualizarlo en su bandeja.
         /// </summary>
+       /* public void EnviarARevision(int idSolicitud)
+        {
+            using (var context = new CredenSoftContext())
+            {
+                var solicitud = context.Solicitudes.FirstOrDefault(s => s.IdSolicitud == idSolicitud);
+                if (solicitud == null)
+                {
+                    throw new Exception("La solicitud no existe.");
+                }
+
+                solicitud.Estado = "Pendiente de revisión";
+
+                int idUsuarioAccion = SesionActual.UsuarioLogueado?.IdUsuario ?? solicitud.IdUsuario;
+                context.HistorialEstados.Add(new HistorialEstado
+                {
+                    IdSolicitud = solicitud.IdSolicitud,
+                    IdUsuario = idUsuarioAccion,
+                    Estado = "Pendiente de revisión",
+                    FechaCambio = DateTime.Now
+                });
+
+                context.SaveChanges();
+            }
+        } */
+
         public void EnviarARevision(int idSolicitud)
         {
             using (var context = new CredenSoftContext())
@@ -164,11 +213,34 @@ namespace ServicesNegocio
                     throw new Exception("La solicitud no existe.");
                 }
 
-                // Cambiamos el estado exacto requerido por el Sprint 5
                 solicitud.Estado = "Pendiente de revisión";
-                context.SaveChanges();
+
+                int idUsuarioAccion = SesionActual.UsuarioLogueado?.IdUsuario > 0
+                    ? SesionActual.UsuarioLogueado.IdUsuario
+                    : solicitud.IdUsuario;
+
+                context.HistorialEstados.Add(new HistorialEstado
+                {
+                    IdSolicitud = solicitud.IdSolicitud,
+                    IdUsuario = idUsuarioAccion,
+                    Estado = "Pendiente de revisión",
+                    FechaCambio = DateTime.Now
+                });
+
+                try
+                {
+                    context.SaveChanges();
+                }
+                catch (DbUpdateException ex)
+                {
+                    string detalle = ex.InnerException?.InnerException?.Message
+                                     ?? ex.InnerException?.Message
+                                     ?? ex.Message;
+                    throw new Exception($"Error de BD al guardar historial: {detalle}");
+                }
             }
         }
+
         /// <summary>
         /// Consulta específica: Trae únicamente las solicitudes creadas por un agente en particular.
         /// </summary>
@@ -308,7 +380,19 @@ namespace ServicesNegocio
                 {
                     throw new Exception("Solo se pueden aprobar solicitudes que se encuentren en estado 'Pendiente de revisión'.");
                 }
+
                 solicitud.Estado = "Aprobado";
+                solicitud.MotivoRechazo = null;
+
+                int idUsuarioAccion = SesionActual.UsuarioLogueado?.IdUsuario ?? solicitud.IdUsuario;
+                context.HistorialEstados.Add(new HistorialEstado
+                {
+                    IdSolicitud = solicitud.IdSolicitud,
+                    IdUsuario = idUsuarioAccion,
+                    Estado = "Aprobado",
+                    FechaCambio = DateTime.Now
+                });
+
                 context.SaveChanges();
             }
         }
@@ -334,8 +418,19 @@ namespace ServicesNegocio
                 {
                     throw new Exception("Solo se pueden rechazar solicitudes que se encuentren en estado 'Pendiente de revisión'.");
                 }
+
                 solicitud.Estado = "Rechazado";
                 solicitud.MotivoRechazo = motivo.Trim();
+
+                int idUsuarioAccion = SesionActual.UsuarioLogueado?.IdUsuario ?? solicitud.IdUsuario;
+                context.HistorialEstados.Add(new HistorialEstado
+                {
+                    IdSolicitud = solicitud.IdSolicitud,
+                    IdUsuario = idUsuarioAccion,
+                    Estado = "Rechazado",
+                    FechaCambio = DateTime.Now
+                });
+
                 context.SaveChanges();
             }
         }
@@ -429,6 +524,23 @@ namespace ServicesNegocio
                     .ThenByDescending(s => s.IdSolicitud)
                     .Take(cantidad)
                     .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el último registro de historial_estados de una solicitud con Usuario y Rol.
+        /// </summary>
+        public HistorialEstado? ObtenerUltimoHistorial(int idSolicitud)
+        {
+            using (var context = new CredenSoftContext())
+            {
+                return context.HistorialEstados
+                    .Include(h => h.Usuario)
+                        .ThenInclude(u => u.Rol)
+                    .Where(h => h.IdSolicitud == idSolicitud)
+                    .OrderByDescending(h => h.FechaCambio)
+                    .ThenByDescending(h => h.IdHistorial)
+                    .FirstOrDefault();
             }
         }
 

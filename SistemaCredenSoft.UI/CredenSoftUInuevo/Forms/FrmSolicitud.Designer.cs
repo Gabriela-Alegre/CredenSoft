@@ -17,6 +17,7 @@
 
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmSolicitud));
             dgvSolicitudes = new DataGridView();
             btnNueva = new Button();
@@ -38,9 +39,12 @@
             label4 = new Label();
             btnGenerarInforme = new Button();
             btnLimpiarFiltros = new Button();
+            contextMenuStrip1 = new ContextMenuStrip(components);
+            detallesToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)dgvSolicitudes).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
+            contextMenuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // dgvSolicitudes
@@ -54,6 +58,8 @@
             dgvSolicitudes.RowHeadersWidth = 62;
             dgvSolicitudes.Size = new Size(848, 273);
             dgvSolicitudes.TabIndex = 0;
+            dgvSolicitudes.CellContentClick += dgvSolicitudes_CellContentClick;
+            dgvSolicitudes.CellMouseDown += dgvSolicitudes_CellMouseDown;
             // 
             // btnNueva
             // 
@@ -278,6 +284,20 @@
             btnLimpiarFiltros.UseVisualStyleBackColor = true;
             btnLimpiarFiltros.Click += btnLimpiarFiltros_Click;
             // 
+            // contextMenuStrip1
+            // 
+            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { detallesToolStripMenuItem });
+            contextMenuStrip1.Name = "contextMenuStrip1";
+            contextMenuStrip1.Size = new Size(181, 48);
+            contextMenuStrip1.Opening += contextMenuStrip1_Opening;
+            // 
+            // detallesToolStripMenuItem
+            // 
+            detallesToolStripMenuItem.Name = "detallesToolStripMenuItem";
+            detallesToolStripMenuItem.Size = new Size(180, 22);
+            detallesToolStripMenuItem.Text = "Detalles";
+            detallesToolStripMenuItem.Click += detallesToolStripMenuItem_Click;
+            // 
             // FrmSolicitud
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -307,6 +327,7 @@
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            contextMenuStrip1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
 
@@ -334,5 +355,7 @@
         private DateTimePicker dtpHasta;
         private Button btnGenerarInforme;
         private Button btnLimpiarFiltros;
+        private ContextMenuStrip contextMenuStrip1;
+        private ToolStripMenuItem detallesToolStripMenuItem;
     }
 }

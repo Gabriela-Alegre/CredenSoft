@@ -48,6 +48,7 @@
             btnCerrarSesion = new Button();
             pictureBox1 = new PictureBox();
             btnGestiónDeUsuarios = new Button();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvSolicitudes).BeginInit();
             groupBox2.SuspendLayout();
             AdmininLocal.SuspendLayout();
@@ -112,12 +113,12 @@
             lblÚltimasSolicitudes.AutoSize = true;
             lblÚltimasSolicitudes.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             lblÚltimasSolicitudes.ForeColor = Color.MidnightBlue;
-            lblÚltimasSolicitudes.Location = new Point(26, 274);
+            lblÚltimasSolicitudes.Location = new Point(18, 272);
             lblÚltimasSolicitudes.Margin = new Padding(2, 0, 2, 0);
             lblÚltimasSolicitudes.Name = "lblÚltimasSolicitudes";
-            lblÚltimasSolicitudes.Size = new Size(210, 30);
+            lblÚltimasSolicitudes.Size = new Size(251, 30);
             lblÚltimasSolicitudes.TabIndex = 2;
-            lblÚltimasSolicitudes.Text = "Últimas Solicitudes";
+            lblÚltimasSolicitudes.Text = " Solicitudes Pendientes";
             // 
             // label2
             // 
@@ -148,6 +149,7 @@
             // AdmininLocal
             // 
             AdmininLocal.BackColor = Color.White;
+            AdmininLocal.Controls.Add(label1);
             AdmininLocal.Controls.Add(statusStrip);
             AdmininLocal.Controls.Add(groupBox2);
             AdmininLocal.Controls.Add(dgvSolicitudes);
@@ -313,6 +315,17 @@
             btnGestiónDeUsuarios.UseVisualStyleBackColor = false;
             btnGestiónDeUsuarios.Click += btnGestiónDeUsuarios_Click;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.DimGray;
+            label1.Location = new Point(274, 284);
+            label1.Name = "label1";
+            label1.Size = new Size(79, 15);
+            label1.TabIndex = 11;
+            label1.Text = "(Vista Rápida)";
+            // 
             // FrmDashboardLocal
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -361,5 +374,6 @@
         private StatusStrip statusStrip;
         private ToolStripStatusLabel lblStatus;
         private Button btnPerfil;
+        private Label label1;
     }
 }

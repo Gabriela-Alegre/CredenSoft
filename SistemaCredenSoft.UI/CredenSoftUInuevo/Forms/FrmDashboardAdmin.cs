@@ -146,17 +146,7 @@ namespace CredenSoftUInuevo.Forms
             frm.ShowDialog();
         }
 
-        // =====================================================
-        // GESTIÓN DE USUARIOS
-        // =====================================================
-        private void btnGestiónDeUsuarios_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show(
-                "Esta funcionalidad corresponde al Administrador Local.",
-                "Acceso Restringido",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Warning);
-        }
+        
 
         // =====================================================
         // CERRAR SESIÓN
@@ -193,27 +183,8 @@ namespace CredenSoftUInuevo.Forms
             frm.ShowDialog();
         }
 
-        private void btnCredenciales_Click(object sender, EventArgs e)
-        {
-            FrmMiCredencial frm = new FrmMiCredencial();
-            frm.ShowDialog();
-        }
 
-        private void btnConfiguracion_Click(object sender, EventArgs e)
-        {
-            if (SesionActual.UsuarioLogueado.IdRol != 2)
-            {
-                MessageBox.Show(
-                    "Acceso denegado: su rol no tiene permisos para ingresar al módulo de Configuración.",
-                    "Permiso restringido",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-                return;
-            }
-
-            FrmConfiguracion frm = new FrmConfiguracion();
-            frm.ShowDialog();
-        }
+        
 
         private void btnVerSolicitudes_Click(object sender, EventArgs e)
         {
@@ -224,29 +195,15 @@ namespace CredenSoftUInuevo.Forms
             frm.ShowDialog();
         }
 
-        private void btnEmitirCredencial_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show(
-                "Funcionalidad en desarrollo.",
-                "CredenSoft",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-        }
-
-        private void btnNuevoUsuario_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show(
-                "Esta funcionalidad corresponde al Administrador Local.",
-                "Acceso Restringido",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-        }
+      
 
         private void btnValidaciones_Click(object sender, EventArgs e)
         {
-            FrmValidaciones frm = new FrmValidaciones();
-            frm.Show();
-            this.Hide();
+            FrmSolicitud frm = new FrmSolicitud(
+                SesionActual.UsuarioLogueado.Rol.NombreRol,
+                SesionActual.UsuarioLogueado.IdUsuario
+                );
+            frm.ShowDialog();
         }
 
         private void lblInfoUsuario_Click(object sender, EventArgs e) { }

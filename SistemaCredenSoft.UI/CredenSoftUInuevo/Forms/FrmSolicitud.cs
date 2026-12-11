@@ -22,6 +22,9 @@ namespace CredenSoftUInuevo.Forms
         private int _idUsuarioLogueado;
         private bool _inicializandoControles = false;
         private bool _filtroFechaActivo = false;
+        private DateTime _ultimoClicAccion = DateTime.MinValue;
+        private int _ultimaFilaClic = -1;
+        private int _ultimaColumnaClic = -1;
 
 
         public FrmSolicitud(string rolUsuario, int idUsuarioLogueado)
@@ -70,7 +73,27 @@ namespace CredenSoftUInuevo.Forms
             dgvSolicitudes.ColumnHeadersHeight = 38;
             dgvSolicitudes.RowTemplate.DefaultCellStyle.Padding = new Padding(6, 4, 6, 4);
 
-            this.Activated += FrmSolicitud_Activated;
+            // Estilo de encabezado de tabla (Requiere EnableHeadersVisualStyles = false)
+            dgvSolicitudes.EnableHeadersVisualStyles = false;
+            dgvSolicitudes.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(15, 45, 85);
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.Font = new Font(dgvSolicitudes.Font.FontFamily, 9.5F, FontStyle.Bold);
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+
+            // Estilo general de filas y grilla
+            dgvSolicitudes.BackgroundColor = Color.White;
+            dgvSolicitudes.BorderStyle = BorderStyle.FixedSingle;
+            dgvSolicitudes.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvSolicitudes.GridColor = Color.FromArgb(224, 228, 232);
+
+            dgvSolicitudes.DefaultCellStyle.BackColor = Color.White;
+            dgvSolicitudes.DefaultCellStyle.ForeColor = Color.FromArgb(33, 37, 41);
+            dgvSolicitudes.DefaultCellStyle.SelectionBackColor = Color.FromArgb(207, 226, 255);
+            dgvSolicitudes.DefaultCellStyle.SelectionForeColor = Color.FromArgb(15, 45, 85);
+
+            dgvSolicitudes.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
         }
 
 
@@ -81,7 +104,7 @@ namespace CredenSoftUInuevo.Forms
         private void FrmSolicitud_Load(object sender, EventArgs e)
         {
             dgvSolicitudes.CellFormatting += dgvSolicitudes_CellFormatting;
-            dgvSolicitudes.CellContentClick += dgvSolicitudes_CellContentClick;
+         
 
             _inicializandoControles = true;
             ConfigurarInterfazSegunRol();
@@ -176,11 +199,13 @@ namespace CredenSoftUInuevo.Forms
                 // 1. Limpiamos el origen de datos para evitar duplicación de columnas
                 dgvSolicitudes.DataSource = null;
                 // FILTRO SEGÚN EL ROL:
+                List<Solicitud> listaCargada;
+
                 if (_rolUsuario == "Agente")
                 {
                     // El agente solo ve sus propias solicitudes activas por defecto
                     var misSolicitudes = _solicitudService.ObtenerSolicitudesPorUsuario(_idUsuarioLogueado);
-                    dgvSolicitudes.DataSource = misSolicitudes
+                    listaCargada = misSolicitudes
                         .Where(s => s.Estado != null && !s.Estado.Equals("Inactivo", StringComparison.OrdinalIgnoreCase))
                         .ToList();
                 }
@@ -192,7 +217,7 @@ namespace CredenSoftUInuevo.Forms
                     if (_rolUsuario == "Administrador Central")
                     {
                         // El Admin Central SOLO ve: Pendiente de revisión, Aprobado y Rechazado (Excluye Pendiente e Inactivo)
-                        dgvSolicitudes.DataSource = todas
+                        listaCargada = todas
                             .Where(s => s.Estado != null &&
                                         (s.Estado.Equals("Pendiente de revisión", StringComparison.OrdinalIgnoreCase) ||
                                          s.Estado.Equals("Aprobado", StringComparison.OrdinalIgnoreCase) ||
@@ -202,11 +227,16 @@ namespace CredenSoftUInuevo.Forms
                     else
                     {
                         // Administrador Local ve todas excepto las inactivas
-                        dgvSolicitudes.DataSource = todas
+                        listaCargada = todas
                             .Where(s => s.Estado != null && !s.Estado.Equals("Inactivo", StringComparison.OrdinalIgnoreCase))
                             .ToList();
                     }
                 }
+
+                dgvSolicitudes.DataSource = listaCargada
+                    .OrderByDescending(s => s.FechaSolicitud)
+                    .ThenByDescending(s => s.IdSolicitud)
+                    .ToList();
 
 
                 // 2. Ocultar columnas técnicas que no deben verse
@@ -533,6 +563,18 @@ namespace CredenSoftUInuevo.Forms
             // Ignorar clics en los encabezados de la tabla
             if (e.RowIndex < 0) return;
 
+            // Ignorar segundo clic automático sobre la misma celda en menos de 400 ms
+            if (e.RowIndex == _ultimaFilaClic &&
+                e.ColumnIndex == _ultimaColumnaClic &&
+                (DateTime.Now - _ultimoClicAccion).TotalMilliseconds < 400)
+            {
+                return;
+            }
+
+            _ultimoClicAccion = DateTime.Now;
+            _ultimaFilaClic = e.RowIndex;
+            _ultimaColumnaClic = e.ColumnIndex;
+
             // ACCIÓN PARA EL ADMINISTRADOR LOCAL: ENVIAR A REVISIÓN
             if (_rolUsuario == "Administrador Local" && dgvSolicitudes.Columns[e.ColumnIndex].Name == "btnEnviarRevisionCol")
             {
@@ -570,6 +612,7 @@ namespace CredenSoftUInuevo.Forms
                     }
                 }
             }
+
             // ACCIÓN PARA EL ADMINISTRADOR CENTRAL: APROBAR O RECHAZAR
             if (_rolUsuario == "Administrador Central" && (dgvSolicitudes.Columns[e.ColumnIndex].Name == "btnAprobarCol" || dgvSolicitudes.Columns[e.ColumnIndex].Name == "btnRechazarCol"))
             {
@@ -735,10 +778,8 @@ namespace CredenSoftUInuevo.Forms
         }
         private void txtBuscarDni_TextChanged(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtBuscarDni.Text))
-            {
-                AplicarFiltros(mostrarMensajeSinResultados: false);
-            }
+            if (_inicializandoControles) return;
+            AplicarFiltros(mostrarMensajeSinResultados: false);
         }
 
 
@@ -846,6 +887,10 @@ namespace CredenSoftUInuevo.Forms
                 }
 
                 // 6. Actualizar grilla manteniendo orden y visibilidad
+                consulta = consulta
+    .OrderByDescending(s => s.FechaSolicitud)
+    .ThenByDescending(s => s.IdSolicitud)
+    .ToList();
                 dgvSolicitudes.DataSource = null;
                 dgvSolicitudes.DataSource = consulta;
 
@@ -1003,6 +1048,50 @@ namespace CredenSoftUInuevo.Forms
             if (dgvSolicitudes.Columns["btnAprobarCol"] != null) dgvSolicitudes.Columns["btnAprobarCol"].DisplayIndex = index++;
             if (dgvSolicitudes.Columns["btnRechazarCol"] != null) dgvSolicitudes.Columns["btnRechazarCol"].DisplayIndex = index++;
             if (dgvSolicitudes.Columns["btnEnviarRevisionCol"] != null) dgvSolicitudes.Columns["btnEnviarRevisionCol"].DisplayIndex = index++;
+            dgvSolicitudes.ColumnHeadersHeight = 46;
+            dgvSolicitudes.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
+
+            if (dgvSolicitudes.Columns["IdSolicitud"] != null)
+                dgvSolicitudes.Columns["IdSolicitud"].FillWeight = 45;
+
+            if (dgvSolicitudes.Columns["Usuario"] != null)
+                dgvSolicitudes.Columns["Usuario"].FillWeight = 115;
+
+            if (dgvSolicitudes.Columns["DniUsuario"] != null)
+                dgvSolicitudes.Columns["DniUsuario"].FillWeight = 85;
+
+            if (dgvSolicitudes.Columns["TipoSolicitud"] != null)
+                dgvSolicitudes.Columns["TipoSolicitud"].FillWeight = 90;
+
+            if (dgvSolicitudes.Columns["FechaSolicitud"] != null)
+                dgvSolicitudes.Columns["FechaSolicitud"].FillWeight = 105;
+
+            if (dgvSolicitudes.Columns["Descripcion"] != null)
+                dgvSolicitudes.Columns["Descripcion"].FillWeight = 125;
+
+            if (dgvSolicitudes.Columns["RutaArchivoColumna"] != null)
+            {
+                dgvSolicitudes.Columns["RutaArchivoColumna"].HeaderText = "Adjunto";
+                dgvSolicitudes.Columns["RutaArchivoColumna"].FillWeight = 115;
+            }
+
+            if (dgvSolicitudes.Columns["Estado"] != null)
+                dgvSolicitudes.Columns["Estado"].FillWeight = 95;
+
+            if (dgvSolicitudes.Columns["MotivoRechazo"] != null)
+                dgvSolicitudes.Columns["MotivoRechazo"].FillWeight = 115;
+
+            if (dgvSolicitudes.Columns["btnEnviarRevisionCol"] != null)
+            {
+                dgvSolicitudes.Columns["btnEnviarRevisionCol"].HeaderText = "Revisión";
+                dgvSolicitudes.Columns["btnEnviarRevisionCol"].FillWeight = 105;
+            }
+
+            if (dgvSolicitudes.Columns["btnAprobarCol"] != null)
+                dgvSolicitudes.Columns["btnAprobarCol"].FillWeight = 85;
+
+            if (dgvSolicitudes.Columns["btnRechazarCol"] != null)
+                dgvSolicitudes.Columns["btnRechazarCol"].FillWeight = 85;
 
         }
 
@@ -1060,6 +1149,76 @@ namespace CredenSoftUInuevo.Forms
             _inicializandoControles = false;
 
             AplicarFiltros(mostrarMensajeSinResultados: false);
+        }
+
+        private void contextMenuStrip1_Opening(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+
+        }
+
+        private void dgvSolicitudes_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
+            {
+                dgvSolicitudes.ClearSelection();
+                dgvSolicitudes.Rows[e.RowIndex].Selected = true;
+
+                for (int col = 0; col < dgvSolicitudes.Columns.Count; col++)
+                {
+                    if (dgvSolicitudes.Columns[col].Visible)
+                    {
+                        dgvSolicitudes.CurrentCell = dgvSolicitudes.Rows[e.RowIndex].Cells[col];
+                        break;
+                    }
+                }
+
+                contextMenuStrip1.Show(Cursor.Position);
+            }
+        }
+
+        private void detallesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dgvSolicitudes.CurrentRow == null) return;
+
+            var solicitudSeleccionada = dgvSolicitudes.CurrentRow.DataBoundItem as Solicitud;
+            if (solicitudSeleccionada == null) return;
+
+            var ultimoHistorial = _solicitudService.ObtenerUltimoHistorial(solicitudSeleccionada.IdSolicitud);
+
+            string nombreUsuario = ultimoHistorial?.Usuario != null
+                ? $"{ultimoHistorial.Usuario.Nombre} {ultimoHistorial.Usuario.Apellido}".Trim()
+                : "No registrado";
+
+            string rolUsuario = ultimoHistorial?.Usuario?.Rol != null
+                ? $" ({ultimoHistorial.Usuario.Rol.NombreRol})"
+                : "";
+
+            string fechaHora = ultimoHistorial != null
+                ? ultimoHistorial.FechaCambio.ToString("dd/MM/yyyy 'a las' HH:mm 'hs'")
+                : "Fecha no registrada";
+
+            string estadoActual = solicitudSeleccionada.Estado ?? "Sin estado";
+
+            string fraseAccion = estadoActual switch
+            {
+                "Pendiente" => $"Fue creada por {nombreUsuario}{rolUsuario} el {fechaHora}.",
+                "Pendiente de revisión" => $"Fue enviada a revisión central por {nombreUsuario}{rolUsuario} el {fechaHora}.",
+                "Aprobado" or "Aprobada" => $"Fue aprobada por {nombreUsuario}{rolUsuario} el {fechaHora}.",
+                "Rechazado" or "Rechazada" => $"Fue rechazada por {nombreUsuario}{rolUsuario} el {fechaHora}.",
+                "Inactivo" or "Inactiva" => $"Fue dada de baja lógica por {nombreUsuario}{rolUsuario} el {fechaHora}.",
+                _ => $"Estado '{estadoActual}' registrado por {nombreUsuario}{rolUsuario} el {fechaHora}."
+            };
+
+            string textoMensaje = $"Solicitud N° {solicitudSeleccionada.IdSolicitud}\n" +
+                                  $"Estado actual: {estadoActual}\n\n" +
+                                  $"{fraseAccion}";
+
+            if (!string.IsNullOrWhiteSpace(solicitudSeleccionada.MotivoRechazo))
+            {
+                textoMensaje += $"\nMotivo: {solicitudSeleccionada.MotivoRechazo}";
+            }
+
+            MessageBox.Show(textoMensaje, "Detalles de Solicitud", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
