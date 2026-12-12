@@ -105,6 +105,9 @@ namespace CredenSoftUInuevo.Forms
      .Select(s => new
      {
          ID = s.IdSolicitud,
+         Titular = s.Usuario != null
+             ? ($"{s.Usuario.Nombre} {s.Usuario.Apellido}").Trim()
+             : "Sin Asignar",
          Estado = s.Estado,
          Fecha = s.FechaSolicitud.ToString("dd/MM/yyyy HH:mm"),
          Tipo = s.TipoSolicitud
@@ -144,6 +147,7 @@ namespace CredenSoftUInuevo.Forms
         {
             FrmPerfil frm = new FrmPerfil();
             frm.ShowDialog();
+            
         }
 
         
@@ -181,6 +185,7 @@ namespace CredenSoftUInuevo.Forms
         {
             FrmSolicitud frm = new FrmSolicitud();
             frm.ShowDialog();
+            CargarDatosDashboard();
         }
 
 
@@ -193,6 +198,7 @@ namespace CredenSoftUInuevo.Forms
                 SesionActual.UsuarioLogueado.IdUsuario
                 );
             frm.ShowDialog();
+            CargarDatosDashboard();
         }
 
       
@@ -204,6 +210,7 @@ namespace CredenSoftUInuevo.Forms
                 SesionActual.UsuarioLogueado.IdUsuario
                 );
             frm.ShowDialog();
+            CargarDatosDashboard();
         }
 
         private void lblInfoUsuario_Click(object sender, EventArgs e) { }

@@ -191,6 +191,7 @@ namespace CredenSoftUInuevo.Forms
             panel3 = new Panel();
             label69 = new Label();
             panelSeccion2 = new Panel();
+            label91 = new Label();
             label90 = new Label();
             label89 = new Label();
             cmbTipoDocumento = new ComboBox();
@@ -2008,6 +2009,7 @@ namespace CredenSoftUInuevo.Forms
             // 
             panelSeccion2.BackColor = SystemColors.Window;
             panelSeccion2.BorderStyle = BorderStyle.FixedSingle;
+            panelSeccion2.Controls.Add(label91);
             panelSeccion2.Controls.Add(label90);
             panelSeccion2.Controls.Add(label89);
             panelSeccion2.Controls.Add(cmbTipoDocumento);
@@ -2040,6 +2042,16 @@ namespace CredenSoftUInuevo.Forms
             panelSeccion2.Name = "panelSeccion2";
             panelSeccion2.Size = new Size(616, 362);
             panelSeccion2.TabIndex = 1;
+            // 
+            // label91
+            // 
+            label91.AutoSize = true;
+            label91.ForeColor = Color.Red;
+            label91.Location = new Point(142, 169);
+            label91.Name = "label91";
+            label91.Size = new Size(14, 17);
+            label91.TabIndex = 95;
+            label91.Text = "*";
             // 
             // label90
             // 
@@ -2875,5 +2887,6 @@ namespace CredenSoftUInuevo.Forms
         private Label label90;
         private Button btnVerDoc;
         private ComboBox cmbAnexoCCargo;
+        private Label label91;
     }
 }
