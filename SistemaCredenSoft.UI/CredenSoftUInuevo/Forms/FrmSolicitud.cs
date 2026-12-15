@@ -36,8 +36,8 @@ namespace CredenSoftUInuevo.Forms
 
             ConfigurarPropiedadesIniciales();
             this.StartPosition = FormStartPosition.CenterScreen;
-            this.Size = new Size(800, 500);   // tamaño inicial
-            this.MinimumSize = new Size(900, 650); // tamaño mínimo
+            this.Size = new Size(1280, 680);   // tamaño inicial
+            this.MinimumSize = new Size(1150, 620); // tamaño mínimo
 
             dgvSolicitudes.ReadOnly = true;
             dgvSolicitudes.AllowUserToAddRows = false;
@@ -68,6 +68,9 @@ namespace CredenSoftUInuevo.Forms
             dgvSolicitudes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSolicitudes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvSolicitudes.MultiSelect = false;
+            dgvSolicitudes.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            dgvSolicitudes.Left = 24;
+            dgvSolicitudes.Width = this.ClientSize.Width - 48;
 
             dgvSolicitudes.RowTemplate.Height = 32;
             dgvSolicitudes.ColumnHeadersHeight = 38;
@@ -181,6 +184,8 @@ namespace CredenSoftUInuevo.Forms
                 // Ocultar botón de informe para Administradores Locales (si corresponde solo al Central)
                 if (btnGenerarInforme != null) btnGenerarInforme.Visible = false;
             }
+
+            AcomodarBotonesAccion();
         }
 
         private void FrmSolicitud_Activated(object sender, EventArgs e)
@@ -244,7 +249,7 @@ namespace CredenSoftUInuevo.Forms
                 if (dgvSolicitudes.Columns["IdSolicitud"] != null)
                 {
                     dgvSolicitudes.Columns["IdSolicitud"].Visible = true;
-                    dgvSolicitudes.Columns["IdSolicitud"].HeaderText = "ID";
+                    dgvSolicitudes.Columns["IdSolicitud"].HeaderText = "código";
                     dgvSolicitudes.Columns["IdSolicitud"].DisplayIndex = 0; // Lo manda al extremo izquierdo
                 }
 
@@ -1021,7 +1026,7 @@ namespace CredenSoftUInuevo.Forms
             if (dgvSolicitudes.Columns["IdSolicitud"] != null)
             {
                 dgvSolicitudes.Columns["IdSolicitud"].Visible = true; // Forzamos que sea visible
-                dgvSolicitudes.Columns["IdSolicitud"].HeaderText = "ID"; // Título corto
+                dgvSolicitudes.Columns["IdSolicitud"].HeaderText = "Código"; // Título corto
             }
             if (dgvSolicitudes.Columns["IdUsuario"] != null) dgvSolicitudes.Columns["IdUsuario"].Visible = false;
             if (dgvSolicitudes.Columns["DetalleAnexoC"] != null) dgvSolicitudes.Columns["DetalleAnexoC"].Visible = false;
@@ -1052,7 +1057,7 @@ namespace CredenSoftUInuevo.Forms
             dgvSolicitudes.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
 
             if (dgvSolicitudes.Columns["IdSolicitud"] != null)
-                dgvSolicitudes.Columns["IdSolicitud"].FillWeight = 45;
+                dgvSolicitudes.Columns["IdSolicitud"].FillWeight = 60;
 
             if (dgvSolicitudes.Columns["Usuario"] != null)
                 dgvSolicitudes.Columns["Usuario"].FillWeight = 115;
@@ -1219,6 +1224,32 @@ namespace CredenSoftUInuevo.Forms
             }
 
             MessageBox.Show(textoMensaje, "Detalles de Solicitud", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void AcomodarBotonesAccion()
+        {
+            var botones = new[] { btnNueva, btnEditar, btnEliminar, btnVer }
+                .Where(b => b != null && b.Visible)
+                .ToList();
+
+            if (botones.Count == 0) return;
+
+            int espacio = 12;
+            int anchoBase = btnNueva != null ? btnNueva.Width : botones[0].Width;
+            int altoBase = btnNueva != null ? btnNueva.Height : botones[0].Height;
+            int topBase = btnNueva != null ? btnNueva.Top : botones[0].Top;
+
+            int anchoTotal = (botones.Count * anchoBase) + ((botones.Count - 1) * espacio);
+            int xActual = (this.ClientSize.Width - anchoTotal) / 2;
+
+            foreach (var btn in botones)
+            {
+                btn.Size = new Size(anchoBase, altoBase);
+                btn.Top = topBase;
+                btn.Left = xActual;
+                btn.BringToFront();
+                xActual += anchoBase + espacio;
+            }
         }
     }
 }

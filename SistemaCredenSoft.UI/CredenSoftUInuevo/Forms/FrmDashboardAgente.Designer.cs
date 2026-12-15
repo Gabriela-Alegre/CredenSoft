@@ -51,7 +51,6 @@
             groupDatosUsuario = new GroupBox();
             lblEstado = new Label();
             lblRol = new Label();
-            lblLegajo = new Label();
             lbDNI = new Label();
             lblApellido = new Label();
             lblNombre = new Label();
@@ -337,7 +336,6 @@
             // 
             groupDatosUsuario.Controls.Add(lblEstado);
             groupDatosUsuario.Controls.Add(lblRol);
-            groupDatosUsuario.Controls.Add(lblLegajo);
             groupDatosUsuario.Controls.Add(lbDNI);
             groupDatosUsuario.Controls.Add(lblApellido);
             groupDatosUsuario.Controls.Add(lblNombre);
@@ -354,7 +352,7 @@
             // 
             lblEstado.AutoSize = true;
             lblEstado.Font = new Font("Segoe UI", 10F);
-            lblEstado.Location = new Point(4, 140);
+            lblEstado.Location = new Point(4, 121);
             lblEstado.Margin = new Padding(2, 0, 2, 0);
             lblEstado.Name = "lblEstado";
             lblEstado.Size = new Size(53, 19);
@@ -365,23 +363,12 @@
             // 
             lblRol.AutoSize = true;
             lblRol.Font = new Font("Segoe UI", 10F);
-            lblRol.Location = new Point(4, 117);
+            lblRol.Location = new Point(4, 98);
             lblRol.Margin = new Padding(2, 0, 2, 0);
             lblRol.Name = "lblRol";
             lblRol.Size = new Size(31, 19);
             lblRol.TabIndex = 4;
             lblRol.Text = "Rol:";
-            // 
-            // lblLegajo
-            // 
-            lblLegajo.AutoSize = true;
-            lblLegajo.Font = new Font("Segoe UI", 10F);
-            lblLegajo.Location = new Point(4, 94);
-            lblLegajo.Margin = new Padding(2, 0, 2, 0);
-            lblLegajo.Name = "lblLegajo";
-            lblLegajo.Size = new Size(52, 19);
-            lblLegajo.TabIndex = 3;
-            lblLegajo.Text = "Legajo:";
             // 
             // lbDNI
             // 
@@ -472,7 +459,6 @@
         private GroupBox groupDatosUsuario;
         private Label lblEstado;
         private Label lblRol;
-        private Label lblLegajo;
         private Label lbDNI;
         private Label lblApellido;
         private Label lblNombre;
