@@ -2001,9 +2001,9 @@ namespace CredenSoftUInuevo.Forms
             label69.ImageAlign = ContentAlignment.MiddleLeft;
             label69.Location = new Point(0, 0);
             label69.Name = "label69";
-            label69.Size = new Size(148, 17);
+            label69.Size = new Size(216, 17);
             label69.TabIndex = 0;
-            label69.Text = "     3.Datos adicionales";
+            label69.Text = "     3.Datos adicionales -  Anexo C";
             // 
             // panelSeccion2
             // 
@@ -2388,9 +2388,9 @@ namespace CredenSoftUInuevo.Forms
             label68.ImageAlign = ContentAlignment.MiddleLeft;
             label68.Location = new Point(0, 0);
             label68.Name = "label68";
-            label68.Size = new Size(141, 17);
+            label68.Size = new Size(201, 17);
             label68.TabIndex = 0;
-            label68.Text = "    2.Datos personales";
+            label68.Text = "    2.Datos personales -Anexo C";
             // 
             // panelSeccion1
             // 

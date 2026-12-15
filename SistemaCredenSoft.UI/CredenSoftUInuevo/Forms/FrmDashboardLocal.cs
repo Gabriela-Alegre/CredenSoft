@@ -121,6 +121,7 @@ namespace CredenSoftUInuevo.Forms
         {
             FrmValidaciones frm = new FrmValidaciones();
             frm.ShowDialog();
+            CargarUltimasPendientes();
         }
 
         // =====================================================
@@ -130,6 +131,7 @@ namespace CredenSoftUInuevo.Forms
         {
             FrmValidaciones frm = new FrmValidaciones();
             frm.ShowDialog();
+            CargarUltimasPendientes();
         }
 
         // =====================================================
@@ -172,6 +174,7 @@ namespace CredenSoftUInuevo.Forms
         SesionActual.UsuarioLogueado.IdUsuario
                 );
             frm.ShowDialog();
+            CargarUltimasPendientes();
         }
 
         // =====================================================

@@ -119,6 +119,7 @@ namespace CredenSoftUInuevo.Forms
         SesionActual.UsuarioLogueado.IdUsuario
                 );
             frm.ShowDialog();
+            CargarUltimasSolicitudes();
         }
 
         // =====================================================
@@ -188,6 +189,7 @@ namespace CredenSoftUInuevo.Forms
         {
             FrmAltaSolicitud frm = new FrmAltaSolicitud();
             frm.ShowDialog();
+            CargarUltimasSolicitudes();
         }
 
         // =====================================================
