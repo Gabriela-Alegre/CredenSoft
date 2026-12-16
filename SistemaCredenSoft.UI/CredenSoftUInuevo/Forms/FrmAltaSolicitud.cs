@@ -20,6 +20,7 @@ namespace CredenSoftUInuevo.Forms
         private bool esSoloLectura = false;
         private List<string> rutasArchivosSeleccionados = new List<string>();
         private bool cargandoEdicion = false;
+        private bool _aplicandoDatosGuardados = false;
 
         // --- ÚNICO CONSTRUCTOR MULTIPROPÓSITO ---
         // Sirve para:
@@ -1020,25 +1021,34 @@ namespace CredenSoftUInuevo.Forms
 
             txtAnexoCJustifSna.Text = detalle.JustifSnaRegionales;
 
-            if (detalle != null && !string.IsNullOrEmpty(detalle.DniPasaporte))
+            _aplicandoDatosGuardados = true;
+            try
             {
-                // Separamos lo que está unido en la base de datos (Ej: "DNI 38222222")
-                string[] partes = detalle.DniPasaporte.Split(' ');
-
-                if (partes.Length >= 2)
+                if (detalle != null && !string.IsNullOrEmpty(detalle.DniPasaporte))
                 {
-                    // La primera parte selecciona el ComboBox (ej: "DNI")
-                    cmbTipoDocumento.SelectedItem = partes[0];
+                    // Separamos lo que está unido en la base de datos (Ej: "DNI 38222222")
+                    string[] partes = detalle.DniPasaporte.Split(' ');
 
-                    // La segunda parte va al TextBox (ej: "38222222")
-                    txtAnexoCDniPasaporte.Text = partes[1];
-                }
-                else
-                {
-                    // Por si acaso hay algún registro viejo que solo guardó el número
-                    txtAnexoCDniPasaporte.Text = detalle.DniPasaporte;
+                    if (partes.Length >= 2)
+                    {
+                        // La primera parte selecciona el ComboBox (ej: "DNI")
+                        cmbTipoDocumento.SelectedItem = partes[0];
+
+                        // La segunda parte va al TextBox (ej: "38222222")
+                        txtAnexoCDniPasaporte.Text = partes[1];
+                    }
+                    else
+                    {
+                        // Por si acaso hay algún registro viejo que solo guardó el número
+                        txtAnexoCDniPasaporte.Text = detalle.DniPasaporte;
+                    }
                 }
             }
+            finally
+            {
+                _aplicandoDatosGuardados = false;
+            }
+
 
 
         }
@@ -1157,7 +1167,6 @@ namespace CredenSoftUInuevo.Forms
                     }
                 }
 
-                // Acá va el bloque:
                 if (string.IsNullOrWhiteSpace(txtAnexoCDniPasaporte.Text) && !string.IsNullOrWhiteSpace(usuario.Dni))
                 {
                     txtAnexoCDniPasaporte.Text = usuario.Dni.Trim();
@@ -1169,9 +1178,14 @@ namespace CredenSoftUInuevo.Forms
 
         private string _dniAutocompletadoActual = string.Empty;
 
+       
+
+
         private void cmbTipoDocumento_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cargandoEdicion || idSolicitudEditando > 0) return;
+            if (cargandoEdicion || _aplicandoDatosGuardados) return;
+
+            errorProvider1.SetError(cmbTipoDocumento, "");
 
             string tipoSeleccionado = (cmbTipoDocumento.SelectedItem?.ToString()
                                        ?? cmbTipoDocumento.Text
@@ -1182,7 +1196,6 @@ namespace CredenSoftUInuevo.Forms
 
             if (tipoSeleccionado.Equals("Pasaporte", StringComparison.OrdinalIgnoreCase))
             {
-                // Si tenía el DNI autocompletado (o igual al del usuario), lo limpiamos para cargar el pasaporte
                 if (string.IsNullOrEmpty(textoActual) ||
                     (!string.IsNullOrEmpty(_dniAutocompletadoActual) && textoActual == _dniAutocompletadoActual) ||
                     (!string.IsNullOrEmpty(dniUsuario) && textoActual == dniUsuario))
@@ -1192,7 +1205,6 @@ namespace CredenSoftUInuevo.Forms
             }
             else if (tipoSeleccionado.Equals("DNI", StringComparison.OrdinalIgnoreCase))
             {
-                // Si volvió a DNI y el campo está vacío (o se había limpiado al pasar a Pasaporte), reponemos el DNI
                 if (!string.IsNullOrWhiteSpace(dniUsuario) &&
                     (string.IsNullOrWhiteSpace(textoActual) || textoActual != dniUsuario))
                 {

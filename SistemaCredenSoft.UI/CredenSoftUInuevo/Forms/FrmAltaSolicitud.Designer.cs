@@ -229,6 +229,7 @@ namespace CredenSoftUInuevo.Forms
             panel2 = new Panel();
             label68 = new Label();
             panelSeccion1 = new Panel();
+            label92 = new Label();
             label6 = new Label();
             lblFecha = new Label();
             txtDni = new TextBox();
@@ -246,7 +247,6 @@ namespace CredenSoftUInuevo.Forms
             panel1 = new Panel();
             label67 = new Label();
             errorProvider1 = new ErrorProvider(components);
-            label92 = new Label();
             panelContenedorAnexoE.SuspendLayout();
             panelSeccion4AnexoE.SuspendLayout();
             panel9.SuspendLayout();
@@ -2418,6 +2418,16 @@ namespace CredenSoftUInuevo.Forms
             panelSeccion1.Size = new Size(616, 362);
             panelSeccion1.TabIndex = 0;
             // 
+            // label92
+            // 
+            label92.AutoSize = true;
+            label92.ForeColor = Color.Red;
+            label92.Location = new Point(146, 188);
+            label92.Name = "label92";
+            label92.Size = new Size(14, 17);
+            label92.TabIndex = 40;
+            label92.Text = "*";
+            // 
             // label6
             // 
             label6.AutoSize = true;
@@ -2590,16 +2600,6 @@ namespace CredenSoftUInuevo.Forms
             // errorProvider1
             // 
             errorProvider1.ContainerControl = this;
-            // 
-            // label92
-            // 
-            label92.AutoSize = true;
-            label92.ForeColor = Color.Red;
-            label92.Location = new Point(146, 188);
-            label92.Name = "label92";
-            label92.Size = new Size(14, 17);
-            label92.TabIndex = 40;
-            label92.Text = "*";
             // 
             // FrmAltaSolicitud
             // 
