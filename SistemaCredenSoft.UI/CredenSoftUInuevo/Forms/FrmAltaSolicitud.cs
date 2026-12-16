@@ -19,6 +19,7 @@ namespace CredenSoftUInuevo.Forms
         private int idSolicitudEditando = 0;
         private bool esSoloLectura = false;
         private List<string> rutasArchivosSeleccionados = new List<string>();
+        private bool cargandoEdicion = false;
 
         // --- ÚNICO CONSTRUCTOR MULTIPROPÓSITO ---
         // Sirve para:
@@ -138,6 +139,8 @@ namespace CredenSoftUInuevo.Forms
             CargarTiposSolicitud();
             CargarCargosPSA();
             ConfigurarEventosSectores();
+            
+
 
 
             // Ocultar paneles al arrancar
@@ -160,6 +163,8 @@ namespace CredenSoftUInuevo.Forms
                 txtDni.Text = SesionActual.UsuarioLogueado.Dni;
                 txtDni.Enabled = false;
 
+                AutocompletarDatosPersonalesDesdeUsuario(SesionActual.UsuarioLogueado);
+
                 lblArchivoSeleccionado.Text = "Ningún archivo seleccionado";
                 lblArchivoSeleccionado.ForeColor = System.Drawing.Color.Gray;
             }
@@ -167,6 +172,7 @@ namespace CredenSoftUInuevo.Forms
                  // MODO EDICIÓN O SOLO LECTURA (id > 0)
                  // ==========================================
             {
+                cargandoEdicion = true;
                 using (var context = new CredenSoftContext())
                 {
                     var solicitud = context.Solicitudes
@@ -184,7 +190,7 @@ namespace CredenSoftUInuevo.Forms
                         // 2. CORREGIDO: Cargar todos los usuarios y seleccionar el correcto de la solicitud
                         var listaUsuarios = context.Usuarios.ToList(); // Traemos todos los usuarios de la BD
                         cmbUsuario.DataSource = listaUsuarios;
-                        cmbUsuario.DisplayMember = "Nombre"; // Ajustá esto según la propiedad de tu clase Usuario (ej. NombreCompleto, Apellido, etc.)
+                        cmbUsuario.DisplayMember = "NombreCompleto"; // Ajustá esto según la propiedad de tu clase Usuario (ej. NombreCompleto, Apellido, etc.)
                         cmbUsuario.ValueMember = "IdUsuario";   // Esto vincula el ID oculto necesario para que no rompa
 
                         // Seleccionamos el usuario que hizo esta solicitud (ej. Carla o Juan)
@@ -241,6 +247,7 @@ namespace CredenSoftUInuevo.Forms
                         }
                     }
                 }
+                cargandoEdicion = false;
             }
             // Para que los eventos seactiven SOLO DESPUÉS de que el formulario ya cargó los datos:
             txtAnexoCApellidos.TextChanged += (s, e) => errorProvider1.SetError(txtAnexoCApellidos, "");
@@ -280,6 +287,9 @@ namespace CredenSoftUInuevo.Forms
 
             foreach (RadioButton rb in gbSocorrista.Controls.OfType<RadioButton>())
                 rb.CheckedChanged += (s, e) => { if (rb.Checked) errorProvider1.SetError(gbSocorrista, ""); };
+
+            cmbUsuario.SelectedIndexChanged += cmbUsuario_SelectedIndexChanged;
+            cmbTipoDocumento.SelectedIndexChanged += cmbTipoDocumento_SelectedIndexChanged;
         }
 
 
@@ -389,17 +399,38 @@ namespace CredenSoftUInuevo.Forms
                 errorProvider1.SetError(cmbTipoDocumento, "");
             }
 
-            if (string.IsNullOrWhiteSpace(txtAnexoCDniPasaporte.Text))
+            string nroDocIngresado = txtAnexoCDniPasaporte.Text.Trim();
+            if (string.IsNullOrWhiteSpace(nroDocIngresado))
             {
                 errorProvider1.SetError(txtAnexoCDniPasaporte, "Complete este campo");
                 MessageBox.Show("Debe colocar su numero de DNI o Pasaporte.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtAnexoCDniPasaporte.Focus();
                 return false;
             }
-            else
+
+            string tipoDocSeleccionado = (cmbTipoDocumento.SelectedItem?.ToString() ?? cmbTipoDocumento.Text).Trim();
+            if (tipoDocSeleccionado.Equals("DNI", StringComparison.OrdinalIgnoreCase))
             {
-                errorProvider1.SetError(txtAnexoCDniPasaporte, "");
+                if (!nroDocIngresado.All(char.IsDigit) || nroDocIngresado.Length < 7 || nroDocIngresado.Length > 8)
+                {
+                    errorProvider1.SetError(txtAnexoCDniPasaporte, "Ingrese un DNI válido (7 u 8 números)");
+                    MessageBox.Show("El DNI debe contener solo números (entre 7 y 8 dígitos).", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtAnexoCDniPasaporte.Focus();
+                    return false;
+                }
             }
+            else if (tipoDocSeleccionado.Equals("Pasaporte", StringComparison.OrdinalIgnoreCase))
+            {
+                if (nroDocIngresado.Length < 5 || nroDocIngresado.Length > 15)
+                {
+                    errorProvider1.SetError(txtAnexoCDniPasaporte, "Ingrese un número de pasaporte válido");
+                    MessageBox.Show("El número de pasaporte debe tener entre 5 y 15 caracteres.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtAnexoCDniPasaporte.Focus();
+                    return false;
+                }
+            }
+
+            errorProvider1.SetError(txtAnexoCDniPasaporte, "");
 
             // 3. Estado Civil
             if (cmbAnexoCEstadoCivil.SelectedIndex == -1 || string.IsNullOrWhiteSpace(cmbAnexoCEstadoCivil.Text))
@@ -1085,8 +1116,102 @@ namespace CredenSoftUInuevo.Forms
 
         private void cmbUsuario_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (cargandoEdicion || idSolicitudEditando > 0) return;
+
+            if (cmbUsuario.SelectedItem is Usuario usuarioSeleccionado)
+            {
+                txtDni.Text = usuarioSeleccionado.Dni ?? string.Empty;
+                AutocompletarDatosPersonalesDesdeUsuario(usuarioSeleccionado);
+            }
 
         }
+
+        private void AutocompletarDatosPersonalesDesdeUsuario(Usuario usuario)
+        {
+            if (usuario == null) return;
+
+            if (string.IsNullOrWhiteSpace(txtAnexoCApellidos.Text))
+            {
+                txtAnexoCApellidos.Text = usuario.Apellido?.Trim() ?? string.Empty;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtAnexoCNombres.Text))
+            {
+                txtAnexoCNombres.Text = usuario.Nombre?.Trim() ?? string.Empty;
+            }
+
+            string tipoActual = cmbTipoDocumento.SelectedItem?.ToString()?.Trim()
+                                ?? cmbTipoDocumento.Text?.Trim()
+                                ?? string.Empty;
+
+            if (!tipoActual.Equals("Pasaporte", StringComparison.OrdinalIgnoreCase))
+            {
+                if (string.IsNullOrWhiteSpace(tipoActual) ||
+                    tipoActual.Equals("Seleccione", StringComparison.OrdinalIgnoreCase) ||
+                    tipoActual.Equals("-- Seleccione --", StringComparison.OrdinalIgnoreCase))
+                {
+                    int idxDni = cmbTipoDocumento.FindStringExact("DNI");
+                    if (idxDni >= 0)
+                    {
+                        cmbTipoDocumento.SelectedIndex = idxDni;
+                    }
+                }
+
+                // Acá va el bloque:
+                if (string.IsNullOrWhiteSpace(txtAnexoCDniPasaporte.Text) && !string.IsNullOrWhiteSpace(usuario.Dni))
+                {
+                    txtAnexoCDniPasaporte.Text = usuario.Dni.Trim();
+                    _dniAutocompletadoActual = usuario.Dni.Trim();
+                }
+            }
+        }
+
+
+        private string _dniAutocompletadoActual = string.Empty;
+
+        private void cmbTipoDocumento_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cargandoEdicion || idSolicitudEditando > 0) return;
+
+            string tipoSeleccionado = (cmbTipoDocumento.SelectedItem?.ToString()
+                                       ?? cmbTipoDocumento.Text
+                                       ?? string.Empty).Trim();
+
+            string dniUsuario = ObtenerDniUsuarioActual();
+            string textoActual = txtAnexoCDniPasaporte.Text.Trim();
+
+            if (tipoSeleccionado.Equals("Pasaporte", StringComparison.OrdinalIgnoreCase))
+            {
+                // Si tenía el DNI autocompletado (o igual al del usuario), lo limpiamos para cargar el pasaporte
+                if (string.IsNullOrEmpty(textoActual) ||
+                    (!string.IsNullOrEmpty(_dniAutocompletadoActual) && textoActual == _dniAutocompletadoActual) ||
+                    (!string.IsNullOrEmpty(dniUsuario) && textoActual == dniUsuario))
+                {
+                    txtAnexoCDniPasaporte.Clear();
+                }
+            }
+            else if (tipoSeleccionado.Equals("DNI", StringComparison.OrdinalIgnoreCase))
+            {
+                // Si volvió a DNI y el campo está vacío (o se había limpiado al pasar a Pasaporte), reponemos el DNI
+                if (!string.IsNullOrWhiteSpace(dniUsuario) &&
+                    (string.IsNullOrWhiteSpace(textoActual) || textoActual != dniUsuario))
+                {
+                    txtAnexoCDniPasaporte.Text = dniUsuario.Trim();
+                    _dniAutocompletadoActual = dniUsuario.Trim();
+                }
+            }
+        }
+
+        private string ObtenerDniUsuarioActual()
+        {
+            if (cmbUsuario.SelectedItem is Usuario usuarioCombo && !string.IsNullOrWhiteSpace(usuarioCombo.Dni))
+            {
+                return usuarioCombo.Dni.Trim();
+            }
+
+            return SesionActual.UsuarioLogueado?.Dni?.Trim() ?? string.Empty;
+        }
+
 
         private void txtDescripcion_TextChanged(object sender, EventArgs e)
         {

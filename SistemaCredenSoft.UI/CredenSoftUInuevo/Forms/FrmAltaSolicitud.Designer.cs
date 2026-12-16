@@ -246,6 +246,7 @@ namespace CredenSoftUInuevo.Forms
             panel1 = new Panel();
             label67 = new Label();
             errorProvider1 = new ErrorProvider(components);
+            label92 = new Label();
             panelContenedorAnexoE.SuspendLayout();
             panelSeccion4AnexoE.SuspendLayout();
             panel9.SuspendLayout();
@@ -2396,6 +2397,7 @@ namespace CredenSoftUInuevo.Forms
             // 
             panelSeccion1.BackColor = SystemColors.Window;
             panelSeccion1.BorderStyle = BorderStyle.FixedSingle;
+            panelSeccion1.Controls.Add(label92);
             panelSeccion1.Controls.Add(label6);
             panelSeccion1.Controls.Add(lblFecha);
             panelSeccion1.Controls.Add(txtDni);
@@ -2588,6 +2590,16 @@ namespace CredenSoftUInuevo.Forms
             // errorProvider1
             // 
             errorProvider1.ContainerControl = this;
+            // 
+            // label92
+            // 
+            label92.AutoSize = true;
+            label92.ForeColor = Color.Red;
+            label92.Location = new Point(146, 188);
+            label92.Name = "label92";
+            label92.Size = new Size(14, 17);
+            label92.TabIndex = 40;
+            label92.Text = "*";
             // 
             // FrmAltaSolicitud
             // 
@@ -2888,5 +2900,6 @@ namespace CredenSoftUInuevo.Forms
         private Button btnVerDoc;
         private ComboBox cmbAnexoCCargo;
         private Label label91;
+        private Label label92;
     }
 }
